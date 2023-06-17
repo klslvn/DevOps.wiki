@@ -1,5 +1,5 @@
 Topic: Git
 error: src refspec main does not match any
 error: failed to push some refs to 'https://github.com/<USER>/<REPO>.git'
-Fix: Ue "git push -u origin master" instead of "git push -u origin main"
+Fix: Use "git push -u origin master" instead of "git push -u origin main"
 ***
