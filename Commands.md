@@ -1,5 +1,5 @@
 # SQL  
-Important tables - dba_objects, dba_synonyms, dba_tab_privs, dba_users, gv$database, gv$session  
+Important tables - dba_objects, dba_source, dba_synonyms, dba_tab_privs, dba_users, gv$database, gv$session  
 
 ## Queries  
 alter system kill session 'SID,SERIAL#'  
