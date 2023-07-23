@@ -3,5 +3,8 @@ Important tables - dba_objects, dba_source, dba_synonyms, dba_tab_privs, dba_use
 
 ## Queries  
 alter system kill session 'SID,SERIAL#'  
+delete from TABLE where CONDITION  
 drop OBJECT OBJECT_NAME  
+insert into TABLE (COLUMN) values (VALUE)  
 revoke PERMISSION on OBJECT from USER  
+update TABLE set COLUMN = VALUE where CONDITION  
