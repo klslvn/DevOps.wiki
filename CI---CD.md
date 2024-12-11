@@ -1,0 +1,26 @@
+# Jenkins
+## API
+/restart to restart jenkins<br>
+/systeminfo to see the environment variable<br>
+/cli to see info on using cli jar<br>
+/job/JOB/build?token=TOKEN to trigger a job
+## Environment Variable
+JENKINS_HOME
+## File
+.jenkins is the default home directory<br>
+.jenkins/secrets/initialAdminPassword stores the admin password
+## Plugin
+Deploy - to deploy in tomcat / jboss<br>
+Parameterized Trigger - to send parameters to downstream
+## Navigation
+Manage Jenkins --> Configure System to configure jenkins home directory, root directory, build directory, system message, number of parallel jobs, quiet period, retry count, project naming, environment variables<br>
+Manage Jenkins --> Configure Global Security to configure system message format, RBAC<br>
+Manage Jenkins --> Manage Users<br>
+Manage Jenkins --> Manage Plugins<br>
+Manage Jenkins --> Manage and Assign Roles<br>
+Manage Jenkins --> Manage Nodes to set labels
+## Trivia
+Quiet period - wait time before triggering a build<br>
+Status - Grey (Not run), Red (Failed), Blue (Success)<br>
+Weather depends on the last 5 run<br>
+Release is a deployment in a production environment
