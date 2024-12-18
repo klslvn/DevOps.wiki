@@ -1,20 +1,34 @@
 # Docker
+## Default
+30s - interval and timeout<br>
+3 - retry<br>
+0s - start period
 ## Dockerfile
 FROM - to specify the base image, mandatory<br>
 ENV VARIABLE VALUE - to specify an environment variable<br>
 RUN - to run a command during the build<br>
-EXPOSE N - to listen on the port<br>
+EXPOSE N - to listen on the port, doesn't publish the port<br>
 CMD [ “COMMAND”, “ARGUMENT” ] - to run during container creation, default process<br>
 WORKDIR DIRECTORY - to change the working directory<br>
 COPY LOCAL_FILE REMOTE_FILE - to copy the file from the host to the container<br>
 COPY . . - to copy all files in the current directory to the container<br>
 VOLUME DIRECTORY - to identify the directory used by volume<br>
-USER N:N - to use non-root user
+USER N:N - to use non-root user<br>
+HEALTHCHECK - added in 1.12
+## Docker swarm
+swarm is not enabled, by default<br>
+Manager - worker with permissions to control the swarm<br>
+Services in Docker swarm contain tasks to create / manage containers<br>
+Dispatcher in Manager connects with Worker<br>
+Manager contains API, Orchestrator, Allocator, Scheduler, Dispatcher<br>
+Worker contains worker, executor<br>
+Only one manager can be a leader
 ## Environment Variable
 DOCKER_HOST=ssh://USER@HOST - to connect to remote docker engine
 ## Files
 HOME/.docker/config.json - contains credentials to connect to the registry<br>
-docker-compose.yml - contains details about services, volumes, networks. v2 is used for local, v3 is used for clusters
+docker-compose.yml - contains details about services, volumes, networks. v2 is used for local, v3 is used for clusters, applied before docker-compose-override.yml<br>
+/run/secrets/SECRET is the key and its content is the value.
 ## Trivia
 Docker desktop consists of Engine, Compose, Kubernetes, Credentials, Snyk<br>
 Containers require kernel<br>
@@ -33,4 +47,16 @@ layers - changes in an image over a period of time<br>
 Latest layer of an image will have the image id<br>
 Refer repository by USER/IMAGE:TAG<br>
 Bind mounts cannot be specified in the Dockerfile<br>
-nginx main process runs as root (UID 0), subprocess runs as nginx (UID 101)
+nginx main process runs as root (UID 0), subprocess runs as nginx (UID 101)<br>
+ports in a docker-compose.yml file publishes the service on a port. EXPOSE in a Dockerfile doesn’t publish the port<br>
+Ingress is the default overlay<br>
+Routing mesh - stateless load balancer, layer 3<br>
+Stacks - compose files for production swarm, since v 1.13<br>
+Compose ignores deploy. Swarm ignores build<br>
+Secrets supports contents up to 500 Kb in size, stored on disk on manager nodes, and assigned to service<br>
+Removing the secret redeploy the service<br>
+Version should be at least 3.1 for using secrets in the stacks<br>
+Removing the stack removes the associated secrets as well<br>
+Only file based secrets can be used in docker compose. External based can be used in stack<br>
+Container states - starting, healthy, unhealthy<br>
+Service status - Preparing, Starting, Running
