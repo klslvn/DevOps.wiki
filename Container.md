@@ -28,9 +28,12 @@ Swarm will not deploy services across all nodes. Stack deploy services across al
 DOCKER_HOST=ssh://USER@HOST - to connect to remote docker engine<br>
 REGISTRY_HTTP_TLS_CERTIFICATE, REGISTRY_HTTP_TLS_KEY, REGISTRY_AUTH, REGISTRY_AUTH_HTPASSWD_REALM, REGISTRY_AUTH_HTPASSWD_PATH - to enable password authentication to registry
 ## Files
-HOME/.docker/config.json - contains credentials to connect to the registry<br>
+HOME/.docker/config.json - contains credentials to connect to the registry, to enable plugins<br>
+HOME/.docker/cli-plugins - contains the binary of plugins<br>
+HOME/.docker/contexts/meta/HASH/meta.json - contains the remote context that docker daemon should connect to<br>
 docker-compose.yml - contains details about services, volumes, networks. v2 is used for local, v3 is used for clusters, applied before docker-compose-override.yml<br>
-/run/secrets/SECRET is the key and its content is the value
+/run/secrets/SECRET is the key and its content is the value<br>
+/var/lib/docker/swarm - holds all the data needed for quorum
 ## Trivia
 Docker desktop consists of Engine, Compose, Kubernetes, Credentials, Snyk<br>
 Containers require kernel<br>
@@ -64,4 +67,8 @@ Container states - starting, healthy, unhealthy<br>
 Service status - Preparing, Starting, Running<br>
 registry image is used to run local registry<br>
 /v2/_catalog in the registry will list the repositories<br>
-Kernel 3.10 minimum to run docker
+Kernel 3.10 minimum to run docker<br>
+Quorum - Minimum number of votes that a consensus group needs in order to be allowed to perform an operation<br>
+Log - append only, time based record of data<br>
+Custom networks cannot be created if we’re running Docker in rootless mode<br>
+buildx - to create an image for multi-platform
