@@ -22,13 +22,15 @@ Services in Docker swarm contain tasks to create / manage containers<br>
 Dispatcher in Manager connects with Worker<br>
 Manager contains API, Orchestrator, Allocator, Scheduler, Dispatcher<br>
 Worker contains worker, executor<br>
-Only one manager can be a leader
+Only one manager can be a leader<br>
+Swarm will not deploy services across all nodes. Stack deploy services across all nodes
 ## Environment Variable
-DOCKER_HOST=ssh://USER@HOST - to connect to remote docker engine
+DOCKER_HOST=ssh://USER@HOST - to connect to remote docker engine<br>
+REGISTRY_HTTP_TLS_CERTIFICATE, REGISTRY_HTTP_TLS_KEY, REGISTRY_AUTH, REGISTRY_AUTH_HTPASSWD_REALM, REGISTRY_AUTH_HTPASSWD_PATH - to enable password authentication to registry
 ## Files
 HOME/.docker/config.json - contains credentials to connect to the registry<br>
 docker-compose.yml - contains details about services, volumes, networks. v2 is used for local, v3 is used for clusters, applied before docker-compose-override.yml<br>
-/run/secrets/SECRET is the key and its content is the value.
+/run/secrets/SECRET is the key and its content is the value
 ## Trivia
 Docker desktop consists of Engine, Compose, Kubernetes, Credentials, Snyk<br>
 Containers require kernel<br>
@@ -59,4 +61,7 @@ Version should be at least 3.1 for using secrets in the stacks<br>
 Removing the stack removes the associated secrets as well<br>
 Only file based secrets can be used in docker compose. External based can be used in stack<br>
 Container states - starting, healthy, unhealthy<br>
-Service status - Preparing, Starting, Running
+Service status - Preparing, Starting, Running<br>
+registry image is used to run local registry<br>
+/v2/_catalog in the registry will list the repositories<br>
+Kernel 3.10 minimum to run docker
