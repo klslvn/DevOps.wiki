@@ -24,7 +24,8 @@ Dispatcher in Manager connects with Worker<br>
 Manager contains API, Orchestrator, Allocator, Scheduler, Dispatcher<br>
 Worker contains worker, executor<br>
 Only one manager can be a leader<br>
-Swarm will not deploy services across all nodes. Stack deploy services across all nodes
+Swarm will not deploy services across all nodes. Stack deploy services across all nodes<br>
+Swarm creates an overlay network
 ## Environment Variable
 DOCKER_HOST=ssh://USER@HOST - to connect to remote docker engine<br>
 REGISTRY_HTTP_TLS_CERTIFICATE, REGISTRY_HTTP_TLS_KEY, REGISTRY_AUTH, REGISTRY_AUTH_HTPASSWD_REALM, REGISTRY_AUTH_HTPASSWD_PATH - to enable password authentication to registry
@@ -85,14 +86,22 @@ Kube-proxy - controls the networking in the node<br>
 Pod - Basic unit of deployment, layer of abstraction, controlling object for containers<br>
 Controller - creates / manages objects<br>
 Service - network endpoint to connect to a pod<br>
-Namespace - group of objects in a cluster<br>
-CoreDNS - Internal DNS since 1.11
+Namespace - virtual cluster<br>
+CoreDNS - Internal DNS since 1.11<br>
+Context - refer cluster, authentication and namespace<br>
+Service mesh - proxy for the entire cluster
+## Files
+HOME/.kube/config - context to connect to clusters.
 ## Trivia
 Deployment creates a Replica set<br>
 Service types - ClusterIP (default), NodePort, LoadBalancer, ExternalName<br>
 ExternalName - adds CNAME record to CoreDNS<br>
 30000-32767 is the port range for NodePort service<br>
-DNS works only for services in the same namespace
+DNS works only for services in the same namespace<br>
+SERVICE.NAMESPACE.svc.cluster.local is FQDN for a service<br>
+Annotations - large, complex data<br>
+Selectors - link resource dependencies<br>
+Volumes tied to pod. Persistent volume tied to the cluster<br>
 |Property|Docker|Kubernetes|
 |:---|:---|:---|
 |Port|HOST_PORT:CONTAINER_PORT|CONTAINER_PORT:HOST_PORT|
