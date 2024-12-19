@@ -14,7 +14,8 @@ COPY LOCAL_FILE REMOTE_FILE - to copy the file from the host to the container<br
 COPY . . - to copy all files in the current directory to the container<br>
 VOLUME DIRECTORY - to identify the directory used by volume<br>
 USER N:N - to use non-root user<br>
-HEALTHCHECK - added in 1.12
+HEALTHCHECK - added in 1.12<br>
+ENTRYPOINT CMD - run during container startup
 ## Docker swarm
 swarm is not enabled, by default<br>
 Manager - worker with permissions to control the swarm<br>
@@ -31,6 +32,7 @@ REGISTRY_HTTP_TLS_CERTIFICATE, REGISTRY_HTTP_TLS_KEY, REGISTRY_AUTH, REGISTRY_AU
 HOME/.docker/config.json - contains credentials to connect to the registry, to enable plugins<br>
 HOME/.docker/cli-plugins - contains the binary of plugins<br>
 HOME/.docker/contexts/meta/HASH/meta.json - contains the remote context that docker daemon should connect to<br>
+HOME/.docker/cluster/clusters/HASH - contains information about the cluster<br>
 docker-compose.yml - contains details about services, volumes, networks. v2 is used for local, v3 is used for clusters, applied before docker-compose-override.yml<br>
 /run/secrets/SECRET is the key and its content is the value<br>
 /var/lib/docker/swarm - holds all the data needed for quorum
@@ -71,4 +73,10 @@ Kernel 3.10 minimum to run docker<br>
 Quorum - Minimum number of votes that a consensus group needs in order to be allowed to perform an operation<br>
 Log - append only, time based record of data<br>
 Custom networks cannot be created if we’re running Docker in rootless mode<br>
-buildx - to create an image for multi-platform
+buildx - to create an image for multi-platform<br>
+supervisord - runs in PID 1, supports multiple apps in a single container
+# Kubernetes
+## Components
+kubectl - CLI to configure k8s and manage apps<br>
+Node - server in the k8s cluster<br>
+Kubelet - k8s agent running on the node, informs container runtime to create containers
