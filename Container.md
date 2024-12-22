@@ -4,18 +4,19 @@
 3 - retry<br>
 0s - start period
 ## Dockerfile
-FROM - to specify the base image, mandatory<br>
-ENV VARIABLE VALUE - to specify an environment variable<br>
-RUN - to run a command during the build<br>
-EXPOSE N - to listen on the port, doesn't publish the port<br>
 CMD [ “COMMAND”, “ARGUMENT” ] - to run during container creation, default process<br>
-WORKDIR DIRECTORY - to change the working directory<br>
 COPY LOCAL_FILE REMOTE_FILE - to copy the file from the host to the container<br>
 COPY . . - to copy all files in the current directory to the container<br>
-VOLUME DIRECTORY - to identify the directory used by volume<br>
-USER N:N - to use non-root user<br>
+ENTRYPOINT CMD - run during container startup<br>
+ENV VARIABLE VALUE - to specify an environment variable<br>
+EXPOSE N - to listen on the port, doesn't publish the port<br>
+FROM - to specify the base image, mandatory<br>
 HEALTHCHECK - added in 1.12<br>
-ENTRYPOINT CMD - run during container startup
+MAINTAINER X - to specify a package to download from docker hub uploaded by X<br>
+RUN - to run a command during the build<br>
+USER N:N - to use non-root user<br>
+VOLUME DIRECTORY - to identify the directory used by volume<br>
+WORKDIR DIRECTORY - to change the working directory
 ## Docker swarm
 swarm is not enabled, by default<br>
 Manager - worker with permissions to control the swarm<br>
