@@ -11,3 +11,6 @@ setup - filter
 ## Trivia
 {{ VARIABLE }} to refer a variable<br>
 register is used to store the result of a task
+# Chef
+## Trivia
+chef0 - lightweight chef server running in memory
