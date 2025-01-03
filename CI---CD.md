@@ -11,7 +11,8 @@ JENKINS_HOME
 .jenkins/secrets/initialAdminPassword stores the admin password
 ## Plugin
 Deploy - to deploy in tomcat / jboss<br>
-Parameterized Trigger - to send parameters to downstream
+Parameterized Trigger - to send parameters to downstream<br>
+Role Strategy - to manage roles
 ## Navigation
 Manage Jenkins --> Configure System to configure jenkins home directory, root directory, build directory, system message, number of parallel jobs, quiet period, retry count, project naming, environment variables<br>
 Manage Jenkins --> Configure Global Security to configure system message format, RBAC<br>
