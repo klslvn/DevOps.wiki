@@ -81,11 +81,14 @@ supervisord - runs in PID 1, supports multiple apps in a single container
 ## Components
 kubectl - CLI to configure k8s and manage apps<br>
 Node - server in the k8s cluster<br>
-Kubelet - k8s agent running on the node, informs container runtime to create containers<br>
+Cluster - Collection of nodes<br>
+Kubelet - k8s agent running on the node, informs container runtime to create containers, provides node health information to master<br>
 Control plane - manages the cluster, includes API server, controller manager, scheduler, etcd, Core DNS<br>
 Kube-proxy - controls the networking in the node<br>
 Pod - Basic unit of deployment, layer of abstraction, controlling object for containers<br>
 Controller - creates / manages objects<br>
+etcd - key value store of the cluster<br>
+Scheduler - assigns containers to nodes<br>
 Service - network endpoint to connect to a pod<br>
 Namespace - virtual cluster<br>
 CoreDNS - Internal DNS since 1.11<br>
@@ -94,6 +97,7 @@ Service mesh - proxy for the entire cluster
 ## Files
 HOME/.kube/config - context to connect to clusters.
 ## Trivia
+Orchestration - process of automatically deploying and managing containers<br>
 Deployment creates a Replica set<br>
 Service types - ClusterIP (default), NodePort, LoadBalancer, ExternalName<br>
 ExternalName - adds CNAME record to CoreDNS<br>
