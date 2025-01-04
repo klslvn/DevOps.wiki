@@ -76,7 +76,8 @@ Quorum - Minimum number of votes that a consensus group needs in order to be all
 Log - append only, time based record of data<br>
 Custom networks cannot be created if we’re running Docker in rootless mode<br>
 buildx - to create an image for multi-platform<br>
-supervisord - runs in PID 1, supports multiple apps in a single container
+supervisord - runs in PID 1, supports multiple apps in a single container<br>
+Used dockershim prior to 1.24. Using containerd (CRI) since 1.24
 # Kubernetes
 ## Components
 kubectl - CLI to configure k8s and manage apps<br>
@@ -86,16 +87,22 @@ Kubelet - k8s agent running on the node, informs container runtime to create con
 Control plane - manages the cluster, includes API server, controller manager, scheduler, etcd, Core DNS<br>
 Kube-proxy - controls the networking in the node<br>
 Pod - Basic unit of deployment, layer of abstraction, controlling object for containers<br>
-Controller - creates / manages objects<br>
-etcd - key value store of the cluster<br>
+kube-apiserver - primary management component<br>
+Controller - creates / manages objects, brings the system to the desired state<br>
+etcd - distributed, reliable key value store of the cluster that is simple, secure, fast<br>
 Scheduler - assigns containers to nodes<br>
 Service - network endpoint to connect to a pod, port is mandatory<br>
 Namespace - virtual cluster<br>
 CoreDNS - Internal DNS since 1.11<br>
 Context - refer cluster, authentication and namespace<br>
 Service mesh - proxy for the entire cluster
+## Environment Variable
+ETCDCTL_API
 ## Files
-HOME/.kube/config - context to connect to clusters
+HOME/.kube/config - context to connect to clusters<br>
+KUBERNETES_DIRECTORY/manifests/kube-apiserver.yaml - API server config<br>
+KUBERNETES_DIRECTORY/manifests/kube-controller-manager.yaml - controller manager config<br>
+KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 ## Specification
 | Object | spec |
 |:---|:---|
