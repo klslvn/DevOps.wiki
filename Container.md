@@ -95,7 +95,12 @@ CoreDNS - Internal DNS since 1.11<br>
 Context - refer cluster, authentication and namespace<br>
 Service mesh - proxy for the entire cluster
 ## Files
-HOME/.kube/config - context to connect to clusters.
+HOME/.kube/config - context to connect to clusters
+## Specification
+| Object | spec |
+|:---|:---|
+|ReplicationController|template, replicas|
+|ReplicaSet|template, replicas, selector|
 ## Trivia
 Orchestration - process of automatically deploying and managing containers<br>
 Deployment creates a Replica set<br>
@@ -107,6 +112,8 @@ SERVICE.NAMESPACE.svc.cluster.local is FQDN for a service<br>
 Annotations - large, complex data<br>
 Selectors - link resource dependencies<br>
 Volumes tied to pod. Persistent volume tied to the cluster<br>
+apiVersion, kind, metadata and spec are available in Kubernetes configuration file<br>
+Deplyment Strategy - RollingUpdate (default)<br>
 |Property|Docker|Kubernetes|
 |:---|:---|:---|
 |Port|HOST_PORT:CONTAINER_PORT|CONTAINER_PORT:HOST_PORT|
