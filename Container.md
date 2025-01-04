@@ -89,7 +89,7 @@ Pod - Basic unit of deployment, layer of abstraction, controlling object for con
 Controller - creates / manages objects<br>
 etcd - key value store of the cluster<br>
 Scheduler - assigns containers to nodes<br>
-Service - network endpoint to connect to a pod<br>
+Service - network endpoint to connect to a pod, port is mandatory<br>
 Namespace - virtual cluster<br>
 CoreDNS - Internal DNS since 1.11<br>
 Context - refer cluster, authentication and namespace<br>
@@ -101,10 +101,11 @@ HOME/.kube/config - context to connect to clusters
 |:---|:---|
 |ReplicationController|template, replicas|
 |ReplicaSet|template, replicas, selector|
+|Service|type, ports, selector|
 ## Trivia
 Orchestration - process of automatically deploying and managing containers<br>
 Deployment creates a Replica set<br>
-Service types - ClusterIP (default), NodePort, LoadBalancer, ExternalName<br>
+Service types - ClusterIP (default), NodePort (listens on a port in node and forward it to pod), LoadBalancer, ExternalName<br>
 ExternalName - adds CNAME record to CoreDNS<br>
 30000-32767 is the port range for NodePort service<br>
 DNS works only for services in the same namespace<br>
