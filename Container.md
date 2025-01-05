@@ -92,13 +92,15 @@ Controller - creates / manages objects, brings the system to the desired state<b
 etcd - distributed, reliable key value store of the cluster that is simple, secure, fast<br>
 Scheduler - assigns containers to nodes<br>
 Service - network endpoint to connect to a pod, enables loose coupling between the applications, port is mandatory<br>
-Namespace - virtual cluster<br>
+Namespace - virtual cluster, doesn't need spec<br>
 CoreDNS - Internal DNS since 1.11<br>
 Context - refer cluster, authentication and namespace<br>
 Service mesh - proxy for the entire cluster
 ## Default
 Node controller - monitors node status every 5 seconds, waits 40 seconds before marking the node as unreachable, waits 5 minutes before evicting a node
-## Environment Variable
+## Environment Variable<br>
+SERVICE.NAMESPACE.svc.DOMAIN is the FQDN for a service<br>
+cluster.local is the default domain
 ETCDCTL_API
 ## Files
 HOME/.kube/config - context to connect to clusters<br>
@@ -120,11 +122,14 @@ ExternalName - adds CNAME record to CoreDNS<br>
 DNS works only for services in the same namespace<br>
 SERVICE.NAMESPACE.svc.cluster.local is FQDN for a service<br>
 Annotations - large, complex data<br>
-Selectors - link resource dependencies, has matchLabels attribute<br>
+Selectors - link resource dependencies, has matchLabels attribute, cannot be passed as an option<br>
 Volumes tied to pod. Persistent volume tied to the cluster<br>
 apiVersion, kind, metadata and spec are available in Kubernetes configuration file<br>
 Deplyment Strategy - RollingUpdate (default)<br>
-kube-system namespace is used by default kubernetes pods
+kube-system namespace is used by default kubernetes pods<br>
+kube-system, default, kube-public namespaces are created<br>
+Taints for nodes. Tolerations for Pods<br>
+Taint effect - NoSchedule, PreferNoSchedule (Pod Schedule not guaranteed), NoExecute (existing pods removed)
 |Property|Docker|Kubernetes|
 |:---|:---|:---|
 |Port|HOST_PORT:CONTAINER_PORT|CONTAINER_PORT:HOST_PORT|
