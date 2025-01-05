@@ -97,7 +97,7 @@ CoreDNS - Internal DNS since 1.11<br>
 Context - refer cluster, authentication and namespace<br>
 Service mesh - proxy for the entire cluster
 ## Default
-Node controller - monitors node status every 5 seconds, waits 40 seconds before marking the node as unreachable, waits 5 minutes before evicting a node
+Node controller - monitors node status every 5 seconds, waits 40 seconds before marking the node as unreachable, waits 5 minutes before evicting a node<br>
 SERVICE.NAMESPACE.svc.DOMAIN is the FQDN for a service<br>
 cluster.local is the default domain
 ## Environment Variable
