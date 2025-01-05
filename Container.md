@@ -81,6 +81,7 @@ Used dockershim prior to 1.24. Using containerd (CRI) since 1.24
 # Kubernetes
 ## Attributes
 staticPodPath in the config used by Kubelet
+env - name, value
 ## Components
 kubectl - CLI to configure k8s and manage apps<br>
 Node - server in the k8s cluster<br>
@@ -129,14 +130,16 @@ Annotations - large, complex data<br>
 Selectors - link resource dependencies, has matchLabels attribute, cannot be passed as an option<br>
 Volumes tied to pod. Persistent volume tied to the cluster<br>
 apiVersion, kind, metadata and spec are available in Kubernetes configuration file<br>
-Deplyment Strategy - RollingUpdate (default)<br>
+ConfigMap contains data instead of spec<br>
+Deployment Strategy - RollingUpdate (default), Recreate<br>
 kube-system namespace is used by default kubernetes pods<br>
 kube-system, default, kube-public namespaces are created<br>
 Taints for nodes. Tolerations for Pods<br>
 Taint effect - NoSchedule, PreferNoSchedule (Pod Schedule not guaranteed), NoExecute (existing pods removed)<br>
 Image, tolerations, activeDeadlineSeconds could be changed for running pod<br>
-Scheduling --> Filtering --> Scoring --> Binding are the steps to schedule a pod
+Scheduling --> Filtering --> Scoring --> Binding are the steps to schedule a pod<br>
+args in pod definition overrides CMD in the container<br>
+command in pod definition overrides entrypoint in the container<br>
 |Property|Docker|Kubernetes|
 |:---|:---|:---|
 |Port|HOST_PORT:CONTAINER_PORT|CONTAINER_PORT:HOST_PORT|
-
