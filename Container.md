@@ -80,8 +80,8 @@ supervisord - runs in PID 1, supports multiple apps in a single container<br>
 Used dockershim prior to 1.24. Using containerd (CRI) since 1.24
 # Kubernetes
 ## Attributes
-staticPodPath in the config used by Kubelet
-env - name, value
+staticPodPath in the config used by Kubelet<br>
+env - name, value<br>
 ## Components
 kubectl - CLI to configure k8s and manage apps<br>
 Node - server in the k8s cluster<br>
@@ -118,6 +118,7 @@ KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 |ReplicationController|template, replicas|
 |ReplicaSet|template, replicas, selector|
 |Service|type, ports, selector|
+|EncryptionConfiguration|resources, encryption, decryption algorithm|
 ## Trivia
 Orchestration - process of automatically deploying and managing containers<br>
 Deployment creates a Replica set<br>
@@ -140,6 +141,14 @@ Image, tolerations, activeDeadlineSeconds could be changed for running pod<br>
 Scheduling --> Filtering --> Scoring --> Binding are the steps to schedule a pod<br>
 args in pod definition overrides CMD in the container<br>
 command in pod definition overrides entrypoint in the container<br>
+Multi-container pod patterns - Sidecar, Adapter, Ambassador<br>
+Alpha - Bug fixes tested. Beta - Features tested<br>
+etcd and coredns are managed separately<br>
+
+Controller Manager and kube-scheduler can be 1 version lower than kube-apiserver<br>
+Kubelet and kube-proxy can be 2 versions lower than kube-apiserver<br>
+Kubectl can be 1 version higher than kube-apiserver<br>
+
 |Property|Docker|Kubernetes|
 |:---|:---|:---|
 |Port|HOST_PORT:CONTAINER_PORT|CONTAINER_PORT:HOST_PORT|
