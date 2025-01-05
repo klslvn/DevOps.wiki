@@ -79,6 +79,8 @@ buildx - to create an image for multi-platform<br>
 supervisord - runs in PID 1, supports multiple apps in a single container<br>
 Used dockershim prior to 1.24. Using containerd (CRI) since 1.24
 # Kubernetes
+## Attributes
+staticPodPath in the config used by Kubelet
 ## Components
 kubectl - CLI to configure k8s and manage apps<br>
 Node - server in the k8s cluster<br>
@@ -90,12 +92,14 @@ Pod - Basic unit of deployment, layer of abstraction, controlling object for con
 kube-apiserver - primary management component<br>
 Controller - creates / manages objects, brings the system to the desired state<br>
 etcd - distributed, reliable key value store of the cluster that is simple, secure, fast<br>
-Scheduler - assigns containers to nodes<br>
+Scheduler - assigns containers to nodes, static pod and daemon sets are ignored<br>
 Service - network endpoint to connect to a pod, enables loose coupling between the applications, port is mandatory<br>
 Namespace - virtual cluster, doesn't need spec<br>
 CoreDNS - Internal DNS since 1.11<br>
 Context - refer cluster, authentication and namespace<br>
-Service mesh - proxy for the entire cluster
+Service mesh - proxy for the entire cluster<br>
+Daemon set - ensure one pod is running in all the nodes<br>
+Static pod - Pod created by kubelet without instructions from kube-apiserver, has -NODE as suffix in the name, owned by node, cannot be edited by kube-api
 ## Default
 Node controller - monitors node status every 5 seconds, waits 40 seconds before marking the node as unreachable, waits 5 minutes before evicting a node<br>
 SERVICE.NAMESPACE.svc.DOMAIN is the FQDN for a service<br>
@@ -129,7 +133,9 @@ Deplyment Strategy - RollingUpdate (default)<br>
 kube-system namespace is used by default kubernetes pods<br>
 kube-system, default, kube-public namespaces are created<br>
 Taints for nodes. Tolerations for Pods<br>
-Taint effect - NoSchedule, PreferNoSchedule (Pod Schedule not guaranteed), NoExecute (existing pods removed)
+Taint effect - NoSchedule, PreferNoSchedule (Pod Schedule not guaranteed), NoExecute (existing pods removed)<br>
+Image, tolerations, activeDeadlineSeconds could be changed for running pod<br>
+Scheduling --> Filtering --> Scoring --> Binding are the steps to schedule a pod
 |Property|Docker|Kubernetes|
 |:---|:---|:---|
 |Port|HOST_PORT:CONTAINER_PORT|CONTAINER_PORT:HOST_PORT|
