@@ -85,17 +85,19 @@ Node - server in the k8s cluster<br>
 Cluster - Collection of nodes<br>
 Kubelet - k8s agent running on the node, informs container runtime to create containers, provides node health information to master<br>
 Control plane - manages the cluster, includes API server, controller manager, scheduler, etcd, Core DNS<br>
-Kube-proxy - controls the networking in the node<br>
+Kube-proxy - controls the networking in the node, deployed as a daemon set<br>
 Pod - Basic unit of deployment, layer of abstraction, controlling object for containers<br>
 kube-apiserver - primary management component<br>
 Controller - creates / manages objects, brings the system to the desired state<br>
 etcd - distributed, reliable key value store of the cluster that is simple, secure, fast<br>
 Scheduler - assigns containers to nodes<br>
-Service - network endpoint to connect to a pod, port is mandatory<br>
+Service - network endpoint to connect to a pod, enables loose coupling between the applications, port is mandatory<br>
 Namespace - virtual cluster<br>
 CoreDNS - Internal DNS since 1.11<br>
 Context - refer cluster, authentication and namespace<br>
 Service mesh - proxy for the entire cluster
+## Default
+Node controller - monitors node status every 5 seconds, waits 40 seconds before marking the node as unreachable, waits 5 minutes before evicting a node
 ## Environment Variable
 ETCDCTL_API
 ## Files
@@ -118,10 +120,11 @@ ExternalName - adds CNAME record to CoreDNS<br>
 DNS works only for services in the same namespace<br>
 SERVICE.NAMESPACE.svc.cluster.local is FQDN for a service<br>
 Annotations - large, complex data<br>
-Selectors - link resource dependencies<br>
+Selectors - link resource dependencies, has matchLabels attribute<br>
 Volumes tied to pod. Persistent volume tied to the cluster<br>
 apiVersion, kind, metadata and spec are available in Kubernetes configuration file<br>
 Deplyment Strategy - RollingUpdate (default)<br>
+kube-system namespace is used by default kubernetes pods
 |Property|Docker|Kubernetes|
 |:---|:---|:---|
 |Port|HOST_PORT:CONTAINER_PORT|CONTAINER_PORT:HOST_PORT|
