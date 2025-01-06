@@ -79,6 +79,11 @@ buildx - to create an image for multi-platform<br>
 supervisord - runs in PID 1, supports multiple apps in a single container<br>
 Used dockershim prior to 1.24. Using containerd (CRI) since 1.24
 # Kubernetes
+## API
+/version - to get the version of the cluster<br>
+/api/v1/pods - to list the pods<br>
+/metrics, /healths - to monitor<br>
+/logs - to integrate with 3rd party logging
 ## Attributes
 staticPodPath in the config used by Kubelet<br>
 env - name, value<br>
@@ -104,14 +109,17 @@ Static pod - Pod created by kubelet without instructions from kube-apiserver, ha
 ## Default
 Node controller - monitors node status every 5 seconds, waits 40 seconds before marking the node as unreachable, waits 5 minutes before evicting a node<br>
 SERVICE.NAMESPACE.svc.DOMAIN is the FQDN for a service<br>
-cluster.local is the default domain
+cluster.local is the default domain<br>
+pkgs.k8s.io is the repository
 ## Environment Variable
 ETCDCTL_API
 ## Files
-HOME/.kube/config - context to connect to clusters<br>
+HOME/.kube/config - default kubernetes config, has clusters, users, context<br>
 KUBERNETES_DIRECTORY/manifests/kube-apiserver.yaml - API server config<br>
 KUBERNETES_DIRECTORY/manifests/kube-controller-manager.yaml - controller manager config<br>
 KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
+## Releases
+1.19 - Basic authentication deprecated
 ## Specification
 | Object | spec |
 |:---|:---|
@@ -119,6 +127,7 @@ KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 |ReplicaSet|template, replicas, selector|
 |Service|type, ports, selector|
 |EncryptionConfiguration|resources, encryption, decryption algorithm|
+|CertificateSigningRequest|Request, Usages|
 ## Trivia
 Orchestration - process of automatically deploying and managing containers<br>
 Deployment creates a Replica set<br>
@@ -126,7 +135,6 @@ Service types - ClusterIP (default), NodePort (listens on a port in node and for
 ExternalName - adds CNAME record to CoreDNS<br>
 30000-32767 is the port range for NodePort service<br>
 DNS works only for services in the same namespace<br>
-SERVICE.NAMESPACE.svc.cluster.local is FQDN for a service<br>
 Annotations - large, complex data<br>
 Selectors - link resource dependencies, has matchLabels attribute, cannot be passed as an option<br>
 Volumes tied to pod. Persistent volume tied to the cluster<br>
@@ -144,10 +152,24 @@ command in pod definition overrides entrypoint in the container<br>
 Multi-container pod patterns - Sidecar, Adapter, Ambassador<br>
 Alpha - Bug fixes tested. Beta - Features tested<br>
 etcd and coredns are managed separately<br>
+Stop kube-apiserver service before restoring etcd snapshot<br>
+etcd snapshot will work only with ETCDCTL_API version 3<br>
+If etcd is running in the control plane, it’s stacked<br>
+etcd server and client certificate must be signed by the same Certificate Authority<br>
 
 Controller Manager and kube-scheduler can be 1 version lower than kube-apiserver<br>
 Kubelet and kube-proxy can be 2 versions lower than kube-apiserver<br>
 Kubectl can be 1 version higher than kube-apiserver<br>
+
+Upgrade the master before upgrading the worker<br>
+Upgrade kubeadm before upgrading the nodes<br>
+
+Kubelet server certificates will be named after the node<br>
+Kubelet client certificates should have system:node:NODE in its name and system:nodes in the organization<br>
+kubeadm names the CA as kubernetes
+
+certificate-authority has file details<br>
+certificate-authority-data has an encoded certificate
 
 |Property|Docker|Kubernetes|
 |:---|:---|:---|
