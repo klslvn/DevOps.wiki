@@ -95,7 +95,12 @@ rules - apiGroups, resources, verbs, resourceNames<br>
 securityContext - runAsUser<br>
 PersistentVolume - accessModes, capacity<br>
 PersistentVolumeClaim - accessModes, resources<br>
-storageClass - provisioner
+storageClass - provisioner<br>
+Ingress - backend - serviceName, servicePort<br>
+Ingress - rules - paths, host
+## Cluster
+API server in multi-node can be Active Active<br>
+Controller Manager in multi-node can be Active Standby
 ## Components
 kubectl - CLI to configure k8s and manage apps<br>
 Node - server in the k8s cluster<br>
@@ -119,6 +124,9 @@ Persistent volume - cluster scoped, created by admin<br>
 Persistent volume claim - namespace scoped, created by user<br>
 Service accounts - used by external parties to interact with Kube API<br>
 Storage classes - dynamic provisioning<br>
+Ingress - Layer 7 Load balancer<br>
+Ingress Controller - Solution to configure Ingress, not installed by default, needs deployment, service, config map, service account<br>
+Quorum - N/2 + 1 - Minimum number of nodes that must be available for the cluster to function properly or to make a successful write
 ## Default
 Node controller - monitors node status every 5 seconds, waits 40 seconds before marking the node as unreachable, waits 5 minutes before evicting a node<br>
 RESOURCE.NAMESPACE.TYPE.DOMAIN is the FQDN for a resource. For pod, replace . with -<br>
@@ -129,7 +137,11 @@ For every pod, default service account tokens are mounted as volume mount /var/r
 gcr.io is Google’s registry<br>
 Data stored in /var/lib/docker<br>
 aufs - storage driver for Ubuntu<br>
-local - volume driver plugin
+local - volume driver plugin<br>
+--leader-elect - true<br>
+--leader-elect-lease-duration - 15 seconds<br>
+--leader-elect-renew-duration - 10 seconds<br>
+--leader-elect-retry-period - 2 seconds
 ## Environment Variable
 ETCDCTL_API
 ## Files
@@ -191,6 +203,7 @@ Persistent volume and claim have a 1:1 relationship<br>
 persistentVolumeReclaimPolicy - Retain (default), Delete, Recycle<br>
 Network of the type bridge is actually a switch<br>
 Proxy mode - userspace, iptables (default), ipvs<br>
+Leader election is done through RAFT protocol<br>
 
 Controller Manager and kube-scheduler can be 1 version lower than kube-apiserver<br>
 Kubelet and kube-proxy can be 2 versions lower than kube-apiserver<br>
