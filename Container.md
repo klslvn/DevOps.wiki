@@ -157,7 +157,10 @@ KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 1.12 - coredns<br>
 1.19 - Basic authentication deprecated<br>
 1.22 - Token request via API having an expiration date<br>
-1.24 - Token should be created explicitly for a service account
+1.24 - Token should be created explicitly for a service account<br>
+1.27 - package moved from k8s.gcr.io to registry.k8s.io, seccomp can be enabled for container security, node log accessible via API, mutable scheduling of jobs, ReadWriteOncePod mode for persistent volume<br>
+1.28 - Awareness of side car containers, NodeOutOfServiceVolumeDetach set to true by default, validation of CRD simplified, storageClassname set for PVC, SelfSubjectReview API, Backdated CA certs, config validation in kubeadm<br>
+1.29 - In place adjustment of CPU and memory of pod, page list for kubernetes API, web sockets used for API instead of SPDY
 ## Specification
 | Object | spec |
 |:---|:---|
