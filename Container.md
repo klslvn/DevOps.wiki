@@ -89,7 +89,6 @@ Interface number in container is +1 of interface number in bridge network.
 /metrics, /healths - to monitor<br>
 /logs - to integrate with 3rd party logging
 ## Attributes
-staticPodPath in the config used by Kubelet<br>
 env - name, value<br>
 rules - apiGroups, resources, verbs, resourceNames<br>
 securityContext - runAsUser<br>
@@ -150,7 +149,10 @@ KUBERNETES_DIRECTORY/manifests/kube-apiserver.yaml - API server config<br>
 KUBERNETES_DIRECTORY/manifests/kube-controller-manager.yaml - controller manager config<br>
 KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 /opt/cni/bin - Network plugin binaries<br>
-/etc/cni/net.d/PRIORITY-PLUGIN.conf - plugin configuration
+/etc/cni/net.d/PRIORITY-PLUGIN.conf - plugin configuration<br>
+/etc/containerd/config.toml - plugins<br>
+/var/lib/kubelet/config.yaml - staticPodPath<br>
+/etc/kubernetes/kubelet.conf - used by kubelet to connect to the kube-apiserver
 ## Releases
 1.12 - coredns<br>
 1.19 - Basic authentication deprecated<br>
@@ -204,6 +206,9 @@ persistentVolumeReclaimPolicy - Retain (default), Delete, Recycle<br>
 Network of the type bridge is actually a switch<br>
 Proxy mode - userspace, iptables (default), ipvs<br>
 Leader election is done through RAFT protocol<br>
+Fault tolerance = number of nodes - Quorum<br>
+After initializing the cluster, the pod network should be created before a worker node can join the cluster<br>
+Cgroup drivers - cgroupfs (default), systemd<br>
 
 Controller Manager and kube-scheduler can be 1 version lower than kube-apiserver<br>
 Kubelet and kube-proxy can be 2 versions lower than kube-apiserver<br>
