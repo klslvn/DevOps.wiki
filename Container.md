@@ -102,7 +102,7 @@ Node - server in the k8s cluster<br>
 Cluster - Collection of nodes<br>
 Kubelet - k8s agent running on the node, informs container runtime to create containers, provides node health information to master<br>
 Control plane - manages the cluster, includes API server, controller manager, scheduler, etcd, Core DNS<br>
-Kube-proxy - controls the networking in the node, deployed as a daemon set<br>
+Kube-proxy - controls the networking in the node, deployed as a daemon set, configures port forwarding<br>
 Pod - Basic unit of deployment, layer of abstraction, controlling object for containers<br>
 kube-apiserver - primary management component<br>
 Controller - creates / manages objects, brings the system to the desired state<br>
@@ -118,10 +118,10 @@ Static pod - Pod created by kubelet without instructions from kube-apiserver, ha
 Persistent volume - cluster scoped, created by admin<br>
 Persistent volume claim - namespace scoped, created by user<br>
 Service accounts - used by external parties to interact with Kube API<br>
-Storage classes - dynamic provisioning
+Storage classes - dynamic provisioning<br>
 ## Default
 Node controller - monitors node status every 5 seconds, waits 40 seconds before marking the node as unreachable, waits 5 minutes before evicting a node<br>
-SERVICE.NAMESPACE.svc.DOMAIN is the FQDN for a service<br>
+RESOURCE.NAMESPACE.TYPE.DOMAIN is the FQDN for a resource. For pod, replace . with -<br>
 cluster.local is the default domain<br>
 pkgs.k8s.io is the repository<br>
 For every namespace, a service account is created<br>
@@ -137,7 +137,10 @@ HOME/.kube/config - default kubernetes config, has clusters, users, context<br>
 KUBERNETES_DIRECTORY/manifests/kube-apiserver.yaml - API server config<br>
 KUBERNETES_DIRECTORY/manifests/kube-controller-manager.yaml - controller manager config<br>
 KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
+/opt/cni/bin - Network plugin binaries<br>
+/etc/cni/net.d/PRIORITY-PLUGIN.conf - plugin configuration
 ## Releases
+1.12 - coredns<br>
 1.19 - Basic authentication deprecated<br>
 1.22 - Token request via API having an expiration date<br>
 1.24 - Token should be created explicitly for a service account
@@ -187,6 +190,7 @@ Capabilities - allow containers to have privileges on the host<br>
 Persistent volume and claim have a 1:1 relationship<br>
 persistentVolumeReclaimPolicy - Retain (default), Delete, Recycle<br>
 Network of the type bridge is actually a switch<br>
+Proxy mode - userspace, iptables (default), ipvs<br>
 
 Controller Manager and kube-scheduler can be 1 version lower than kube-apiserver<br>
 Kubelet and kube-proxy can be 2 versions lower than kube-apiserver<br>
@@ -204,6 +208,9 @@ certificate-authority-data has an encoded certificate<br>
 
 Bind mounts refer to a path in the host<br>
 Named volumes refer to /var/lib/docker/volumes/VOLUME<br>
+
+Container runtime must create a network namespace, identify the network it should attach to, invoke network plugin when container is added / deleted, provide JSON format of the network configuration<br>
+Network plugin must support ADD/DEL, must support argument container name and namespace, must manage IP assignment to pod, generate output in specific format<br>
 
 |Property|Docker|Kubernetes|
 |:---|:---|:---|
