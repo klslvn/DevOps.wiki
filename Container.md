@@ -49,7 +49,8 @@ image - binary, libraries that make up the application, ordered collection of ro
 container - running instance of an image, restricted process running in the kernel<br>
 bash is default for Ubuntu. sh is default for alpine<br>
 Container stops when the default process is stopped<br>
-bridge (default) network allows container in the same host to communicate<br>
+Networking - None, Host, Bridge (default)<br>
+bridge - network allows container in the same host to communicate<br>
 Container can be attached to more than 1 virtual network<br>
 docker0 is the default network<br>
 nginx:alpine contains ping utility. nginx:latest doesn't<br>
@@ -79,7 +80,8 @@ Log - append only, time based record of data<br>
 Custom networks cannot be created if we’re running Docker in rootless mode<br>
 buildx - to create an image for multi-platform<br>
 supervisord - runs in PID 1, supports multiple apps in a single container<br>
-Used dockershim prior to 1.24. Using containerd (CRI) since 1.24
+Used dockershim prior to 1.24. Using containerd (CRI) since 1.24<br>
+Interface number in container is +1 of interface number in bridge network.
 # Kubernetes
 ## API
 /version - to get the version of the cluster<br>
@@ -91,7 +93,9 @@ staticPodPath in the config used by Kubelet<br>
 env - name, value<br>
 rules - apiGroups, resources, verbs, resourceNames<br>
 securityContext - runAsUser<br>
-Ingress - 
+PersistentVolume - accessModes, capacity<br>
+PersistentVolumeClaim - accessModes, resources<br>
+storageClass - provisioner
 ## Components
 kubectl - CLI to configure k8s and manage apps<br>
 Node - server in the k8s cluster<br>
@@ -111,9 +115,10 @@ Context - refer cluster, authentication and namespace<br>
 Service mesh - proxy for the entire cluster<br>
 Daemon set - ensure one pod is running in all the nodes<br>
 Static pod - Pod created by kubelet without instructions from kube-apiserver, has -NODE as suffix in the name, owned by node, cannot be edited by kube-api<br>
-Persistent volume - cluster scoped<br>
-Persistent volume claim - namespace scoped<br>
-Service accounts - used by external parties to interact with Kube API
+Persistent volume - cluster scoped, created by admin<br>
+Persistent volume claim - namespace scoped, created by user<br>
+Service accounts - used by external parties to interact with Kube API<br>
+Storage classes - dynamic provisioning
 ## Default
 Node controller - monitors node status every 5 seconds, waits 40 seconds before marking the node as unreachable, waits 5 minutes before evicting a node<br>
 SERVICE.NAMESPACE.svc.DOMAIN is the FQDN for a service<br>
@@ -179,6 +184,9 @@ etcd server and client certificate must be signed by the same Certificate Author
 resource scope - namespace, cluster<br>
 Setting in the container overrides the setting in the pod<br>
 Capabilities - allow containers to have privileges on the host<br>
+Persistent volume and claim have a 1:1 relationship<br>
+persistentVolumeReclaimPolicy - Retain (default), Delete, Recycle<br>
+Network of the type bridge is actually a switch<br>
 
 Controller Manager and kube-scheduler can be 1 version lower than kube-apiserver<br>
 Kubelet and kube-proxy can be 2 versions lower than kube-apiserver<br>
