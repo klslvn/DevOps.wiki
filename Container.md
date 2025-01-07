@@ -89,7 +89,9 @@ Used dockershim prior to 1.24. Using containerd (CRI) since 1.24
 ## Attributes
 staticPodPath in the config used by Kubelet<br>
 env - name, value<br>
-rules - apiGroups, resources, verbs, resourceNames
+rules - apiGroups, resources, verbs, resourceNames<br>
+securityContext - runAsUser<br>
+Ingress - 
 ## Components
 kubectl - CLI to configure k8s and manage apps<br>
 Node - server in the k8s cluster<br>
@@ -119,7 +121,10 @@ cluster.local is the default domain<br>
 pkgs.k8s.io is the repository<br>
 For every namespace, a service account is created<br>
 For every pod, default service account tokens are mounted as volume mount /var/run/secrets/kubernetes.io/serviceaccount<br>
-gcr.io is Google’s registry
+gcr.io is Google’s registry<br>
+Data stored in /var/lib/docker<br>
+aufs - storage driver for Ubuntu<br>
+local - volume driver plugin
 ## Environment Variable
 ETCDCTL_API
 ## Files
@@ -141,6 +146,8 @@ KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 |CertificateSigningRequest|Request, Usages|
 |RoleBinding|subjects, roleRef|
 |Role|rules|
+## Tools
+Flannel - doesn't support network policies
 ## Trivia
 Orchestration - process of automatically deploying and managing containers<br>
 Deployment creates a Replica set<br>
@@ -171,6 +178,7 @@ If etcd is running in the control plane, it’s stacked<br>
 etcd server and client certificate must be signed by the same Certificate Authority<br>
 resource scope - namespace, cluster<br>
 Setting in the container overrides the setting in the pod<br>
+Capabilities - allow containers to have privileges on the host<br>
 
 Controller Manager and kube-scheduler can be 1 version lower than kube-apiserver<br>
 Kubelet and kube-proxy can be 2 versions lower than kube-apiserver<br>
@@ -184,7 +192,10 @@ Kubelet client certificates should have system:node:NODE in its name and system:
 kubeadm names the CA as kubernetes
 
 certificate-authority has file details<br>
-certificate-authority-data has an encoded certificate
+certificate-authority-data has an encoded certificate<br>
+
+Bind mounts refer to a path in the host<br>
+Named volumes refer to /var/lib/docker/volumes/VOLUME<br>
 
 |Property|Docker|Kubernetes|
 |:---|:---|:---|
