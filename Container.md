@@ -2,7 +2,9 @@
 ## Default
 30s - interval and timeout<br>
 3 - retry<br>
-0s - start period
+0s - start period<br>
+library is the default docker id<br>
+docker.io is the default registry<br>
 ## Dockerfile
 CMD [ “COMMAND”, “ARGUMENT” ] - to run during container creation, default process<br>
 COPY LOCAL_FILE REMOTE_FILE - to copy the file from the host to the container<br>
@@ -87,6 +89,7 @@ Used dockershim prior to 1.24. Using containerd (CRI) since 1.24
 ## Attributes
 staticPodPath in the config used by Kubelet<br>
 env - name, value<br>
+rules - apiGroups, resources, verbs, resourceNames
 ## Components
 kubectl - CLI to configure k8s and manage apps<br>
 Node - server in the k8s cluster<br>
@@ -105,12 +108,18 @@ CoreDNS - Internal DNS since 1.11<br>
 Context - refer cluster, authentication and namespace<br>
 Service mesh - proxy for the entire cluster<br>
 Daemon set - ensure one pod is running in all the nodes<br>
-Static pod - Pod created by kubelet without instructions from kube-apiserver, has -NODE as suffix in the name, owned by node, cannot be edited by kube-api
+Static pod - Pod created by kubelet without instructions from kube-apiserver, has -NODE as suffix in the name, owned by node, cannot be edited by kube-api<br>
+Persistent volume - cluster scoped<br>
+Persistent volume claim - namespace scoped<br>
+Service accounts - used by external parties to interact with Kube API
 ## Default
 Node controller - monitors node status every 5 seconds, waits 40 seconds before marking the node as unreachable, waits 5 minutes before evicting a node<br>
 SERVICE.NAMESPACE.svc.DOMAIN is the FQDN for a service<br>
 cluster.local is the default domain<br>
-pkgs.k8s.io is the repository
+pkgs.k8s.io is the repository<br>
+For every namespace, a service account is created<br>
+For every pod, default service account tokens are mounted as volume mount /var/run/secrets/kubernetes.io/serviceaccount<br>
+gcr.io is Google’s registry
 ## Environment Variable
 ETCDCTL_API
 ## Files
@@ -119,7 +128,9 @@ KUBERNETES_DIRECTORY/manifests/kube-apiserver.yaml - API server config<br>
 KUBERNETES_DIRECTORY/manifests/kube-controller-manager.yaml - controller manager config<br>
 KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 ## Releases
-1.19 - Basic authentication deprecated
+1.19 - Basic authentication deprecated<br>
+1.22 - Token request via API having an expiration date<br>
+1.24 - Token should be created explicitly for a service account
 ## Specification
 | Object | spec |
 |:---|:---|
@@ -128,6 +139,8 @@ KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 |Service|type, ports, selector|
 |EncryptionConfiguration|resources, encryption, decryption algorithm|
 |CertificateSigningRequest|Request, Usages|
+|RoleBinding|subjects, roleRef|
+|Role|rules|
 ## Trivia
 Orchestration - process of automatically deploying and managing containers<br>
 Deployment creates a Replica set<br>
@@ -156,6 +169,8 @@ Stop kube-apiserver service before restoring etcd snapshot<br>
 etcd snapshot will work only with ETCDCTL_API version 3<br>
 If etcd is running in the control plane, it’s stacked<br>
 etcd server and client certificate must be signed by the same Certificate Authority<br>
+resource scope - namespace, cluster<br>
+Setting in the container overrides the setting in the pod<br>
 
 Controller Manager and kube-scheduler can be 1 version lower than kube-apiserver<br>
 Kubelet and kube-proxy can be 2 versions lower than kube-apiserver<br>
