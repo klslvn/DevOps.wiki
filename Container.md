@@ -160,7 +160,7 @@ KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 1.24 - Token should be created explicitly for a service account<br>
 1.27 - package moved from k8s.gcr.io to registry.k8s.io, seccomp can be enabled for container security, node log accessible via API, mutable scheduling of jobs, ReadWriteOncePod mode for persistent volume<br>
 1.28 - Awareness of side car containers, NodeOutOfServiceVolumeDetach set to true by default, validation of CRD simplified, storageClassname set for PVC, SelfSubjectReview API, Backdated CA certs, config validation in kubeadm<br>
-1.29 - In place adjustment of CPU and memory of pod, page list for kubernetes API, web sockets used for API instead of SPDY
+1.29 - In place adjustment of CPU and memory of pod, page list for kubernetes API, web sockets used for API instead of SPDY, signerName is mandatory for CertificateSigningRequest
 ## Specification
 | Object | spec |
 |:---|:---|
@@ -203,7 +203,7 @@ If etcd is running in the control plane, it’s stacked<br>
 etcd server and client certificate must be signed by the same Certificate Authority<br>
 resource scope - namespace, cluster<br>
 Setting in the container overrides the setting in the pod<br>
-Capabilities - allow containers to have privileges on the host<br>
+Capabilities - allow containers to have privileges on the host, not displayed in describe output<br>
 Persistent volume and claim have a 1:1 relationship<br>
 persistentVolumeReclaimPolicy - Retain (default), Delete, Recycle<br>
 Network of the type bridge is actually a switch<br>
@@ -212,6 +212,7 @@ Leader election is done through RAFT protocol<br>
 Fault tolerance = number of nodes - Quorum<br>
 After initializing the cluster, the pod network should be created before a worker node can join the cluster<br>
 Cgroup drivers - cgroupfs (default), systemd<br>
+KEP states - Provisional, Implementable, Implemented, Deferred, Rejected, Withdrawn, Replaced<br>
 
 Controller Manager and kube-scheduler can be 1 version lower than kube-apiserver<br>
 Kubelet and kube-proxy can be 2 versions lower than kube-apiserver<br>
