@@ -7,7 +7,9 @@ library is the default docker id<br>
 docker.io is the default registry<br>
 Home directory of the host is shared to the container<br>
 172.17.0.1 is the gateway<br>
-Ingress is the default overlay
+Ingress is the default overlay<br>
+5000 is the port for Docker registry<br>
+Non secure registries are not trusted
 ## Dockerfile
 CMD [ “COMMAND”, “ARGUMENT” ] - to run during container creation, default process<br>
 COPY LOCAL_FILE REMOTE_FILE - to copy the file from the host to the container<br>
@@ -84,7 +86,6 @@ Kernel 3.10 minimum to run docker<br>
 Quorum - Minimum number of votes that a consensus group needs in order to be allowed to perform an operation<br>
 Log - append only, time based record of data<br>
 Custom networks cannot be created if we’re running Docker in rootless mode<br>
-buildx - to create an image for multi-platform<br>
 supervisord - runs in PID 1, supports multiple apps in a single container<br>
 Used dockershim prior to 1.24. Using containerd (CRI) since 1.24<br>
 Interface number in container is +1 of interface number in bridge network.
@@ -146,7 +147,8 @@ local - volume driver plugin<br>
 --leader-elect - true<br>
 --leader-elect-lease-duration - 15 seconds<br>
 --leader-elect-renew-duration - 10 seconds<br>
---leader-elect-retry-period - 2 seconds
+--leader-elect-retry-period - 2 seconds<br>
+30000-32767 is the port range for NodePort service
 ## Environment Variable
 ETCDCTL_API
 ## Files
@@ -160,7 +162,7 @@ KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 /var/lib/kubelet/config.yaml - staticPodPath<br>
 /etc/kubernetes/kubelet.conf - used by kubelet to connect to the kube-apiserver
 ## Releases
-1.12 - coredns<br>
+1.11 / 1.12 - coredns<br>
 1.19 - Basic authentication deprecated<br>
 1.22 - Token request via API having an expiration date<br>
 1.24 - Token should be created explicitly for a service account<br>
@@ -184,7 +186,6 @@ Orchestration - process of automatically deploying and managing containers<br>
 Deployment creates a Replica set<br>
 Service types - ClusterIP (default), NodePort (listens on a port in node and forward it to pod), LoadBalancer, ExternalName<br>
 ExternalName - adds CNAME record to CoreDNS<br>
-30000-32767 is the port range for NodePort service<br>
 DNS works only for services in the same namespace<br>
 Annotations - large, complex data<br>
 Selectors - link resource dependencies, has matchLabels attribute, cannot be passed as an option<br>
