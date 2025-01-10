@@ -5,6 +5,9 @@
 0s - start period<br>
 library is the default docker id<br>
 docker.io is the default registry<br>
+Home directory of the host is shared to the container<br>
+172.17.0.1 is the gateway<br>
+Ingress is the default overlay
 ## Dockerfile
 CMD [ “COMMAND”, “ARGUMENT” ] - to run during container creation, default process<br>
 COPY LOCAL_FILE REMOTE_FILE - to copy the file from the host to the container<br>
@@ -13,7 +16,7 @@ ENTRYPOINT CMD - run during container startup<br>
 ENV VARIABLE VALUE - to specify an environment variable<br>
 EXPOSE N - to listen on the port, doesn't publish the port<br>
 FROM - to specify the base image, mandatory<br>
-HEALTHCHECK - added in 1.12<br>
+HEALTHCHECK - to do health check<br>
 MAINTAINER X - to specify a package to download from docker hub uploaded by X<br>
 RUN - to run a command during the build<br>
 USER N:N - to use non-root user<br>
@@ -37,33 +40,36 @@ HOME/.docker/config.json - contains credentials to connect to the registry, to e
 HOME/.docker/cli-plugins - contains the binary of plugins<br>
 HOME/.docker/contexts/meta/HASH/meta.json - contains the remote context that docker daemon should connect to<br>
 HOME/.docker/cluster/clusters/HASH - contains information about the cluster<br>
-docker-compose.yml - contains details about services, volumes, networks. v2 is used for local, v3 is used for clusters, applied before docker-compose-override.yml<br>
+docker-compose.yml - contains details about services, volumes, networks. v2 is used for local, v3 is used for clusters. Applied before docker-compose-override.yml<br>
 /run/secrets/SECRET is the key and its content is the value<br>
 /var/lib/docker/swarm - holds all the data needed for quorum
+## Releases
+17.05 - --detach in service<br>
+17.10 - --detach defaults to false<br>
+
+1.12 - HEALTHCHECK in DockerFile<br>
+1.13 - Stacks
 ## Trivia
 Docker desktop consists of Engine, Compose, Kubernetes, Credentials, Snyk<br>
 Containers require kernel<br>
-Home directory of the host is shared to the container, by default<br>
 docker compose supersedes docker-compose<br>
 image - binary, libraries that make up the application, ordered collection of root file system changes and parameters to be used with container runtime<br>
-container - running instance of an image, restricted process running in the kernel<br>
+container - running instance of an image, restricted process running in the kernel, rw layer on top of an image<br>
 bash is default for Ubuntu. sh is default for alpine<br>
 Container stops when the default process is stopped<br>
 Networking - None, Host, Bridge (default)<br>
-bridge - network allows container in the same host to communicate<br>
+bridge - allows container in the same host to communicate<br>
 Container can be attached to more than 1 virtual network<br>
 docker0 is the default network<br>
 nginx:alpine contains ping utility. nginx:latest doesn't<br>
-172.17.0.1 is the default gateway<br>
 layers - changes in an image over a period of time<br>
 Latest layer of an image will have the image id<br>
 Refer repository by USER/IMAGE:TAG<br>
 Bind mounts cannot be specified in the Dockerfile<br>
 nginx main process runs as root (UID 0), subprocess runs as nginx (UID 101)<br>
 ports in a docker-compose.yml file publishes the service on a port. EXPOSE in a Dockerfile doesn’t publish the port<br>
-Ingress is the default overlay<br>
 Routing mesh - stateless load balancer, layer 3<br>
-Stacks - compose files for production swarm, since v 1.13<br>
+Stacks - compose files for production swarm<br>
 Compose ignores deploy. Swarm ignores build<br>
 Secrets supports contents up to 500 Kb in size, stored on disk on manager nodes, and assigned to service<br>
 Removing the secret redeploy the service<br>
