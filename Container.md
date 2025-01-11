@@ -39,7 +39,7 @@ DOCKER_HOST=ssh://USER@HOST - to connect to remote docker engine<br>
 REGISTRY_HTTP_TLS_CERTIFICATE, REGISTRY_HTTP_TLS_KEY, REGISTRY_AUTH, REGISTRY_AUTH_HTPASSWD_REALM, REGISTRY_AUTH_HTPASSWD_PATH - to enable password authentication to registry
 ## Files
 HOME/.docker/config.json - contains credentials to connect to the registry, to enable plugins<br>
-HOME/.docker/cli-plugins - contains the binary of plugins<br>
+HOME/.docker/cli-plugins - contains the binary of plugins, docker-changelog<br>
 HOME/.docker/contexts/meta/HASH/meta.json - contains the remote context that docker daemon should connect to<br>
 HOME/.docker/cluster/clusters/HASH - contains information about the cluster<br>
 docker-compose.yml - contains details about services, volumes, networks. v2 is used for local, v3 is used for clusters. Applied before docker-compose-override.yml<br>
@@ -163,6 +163,8 @@ KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 /etc/kubernetes/kubelet.conf - used by kubelet to connect to the kube-apiserver
 ## Releases
 1.11 / 1.12 - coredns<br>
+1.14 - kustomize<br>
+1.18 - run creates pod<br>
 1.19 - Basic authentication deprecated<br>
 1.22 - Token request via API having an expiration date<br>
 1.24 - Token should be created explicitly for a service account<br>
