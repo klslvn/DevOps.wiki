@@ -11,6 +11,7 @@ Ingress is the default overlay<br>
 5000 is the port for Docker registry<br>
 Non secure registries are not trusted
 ## Dockerfile
+Instructions to package an application
 CMD [ “COMMAND”, “ARGUMENT” ] - to run during container creation, default process<br>
 COPY LOCAL_FILE REMOTE_FILE - to copy the file from the host to the container<br>
 COPY . . - to copy all files in the current directory to the container<br>
