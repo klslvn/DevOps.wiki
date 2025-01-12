@@ -14,3 +14,6 @@ register is used to store the result of a task
 # Chef
 ## Trivia
 chef0 - lightweight chef server running in memory
+|Property|Ansible|
+|:---|:---|
+|Language|Python|
