@@ -17,8 +17,15 @@ hosts, vars, tasks, handlers are root elements<br>
 notify calls the handler<br>
 If an .yaml file couldn’t be processed, it generates a .retry file
 # Chef
+## Components
+Server distributes components to managed nodes / client / machine<br>
+ChefDK - upload code to the server<br>
+Client runs on each node and communicate with the server
 ## Trivia
-chef0 - lightweight chef server running in memory
+chef0 - lightweight chef server running in memory<br>
 |Property|Ansible|
 |:---|:---|
 |Language|Python|
+# Trivia
+Configuration management - process of maintaining consistency over a product’s lifetime<br>
+Orchestration - Automation of configuration management
