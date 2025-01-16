@@ -30,21 +30,28 @@ runlist / cookbook - List of recipes, fundamental unit of distribution<br>
 &emsp;test - directory used for integration testing<br>
 &emsp;metadata.rb - contains version, maintainer<br>
 &emsp;README.md<br>
-&emsp;recipes - directory contains all recipes
+&emsp;recipes - directory contains all recipes<br>
+Template - embedded ruby to generate static content from a template file, better than file resource
 ## Files / Directories
 cookbooks
+cookbooks/templates
 recipes/default.rb
 ## Resource - Action
 package - install (default)<br>
 file - create (default)
+template - 
 ## Syntax
 package ‘PACKAGE’ - to install the package<br>
 include_recipe 'COOKBOOK::RECIPE' - to refer another recipe<br>
-node['ATTRIBUTE'] - to refer to a node attribute<br>
+node['ATTRIBUTE'] - to refer to a node attribute<
 
 resource_type ‘resource_name’ do<br>
 property value<br>
 end
+
+variables(<br>
+	:VARIABLE_NAME => ‘VALUE’<br>
+)
 ## Trivia
 chef0 - lightweight chef server running in memory<br>
 Ohai - System discovery tool - Collects information about managed nodes<br>
@@ -57,6 +64,7 @@ cookbooks contain recipes and static configuration files<br>
 Rspec is the unit testing framework<br>
 Test Kitchen is the integration testing framework<br>
 Items in the runlist are not separated by spaces<br>
+erb - embedded ruby - allows to build the code in native file format, tags start with <% and end with %>, statements are executed and not printed, to print use <%=, use @VARIABLE to refer to value<br>
 |Property|Ansible|Chef|
 |:---|:---|:---|
 |Language|Python|Ruby|
