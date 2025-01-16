@@ -1,15 +1,14 @@
 # Ansible
+## Components
 Ansible tower provides Reporting, web console for management<br>
-Playbook - text file containing YAML formatted commands.
-
+Playbook - text file containing YAML formatted commands
 ## Module and arguments
 copy - src, dest<br>
 apt / yum - name, state (present, latest, absent)<br>
 user - name, state (absent)<br>
 service - name, state (restarted)<br>
-setup - filter
+setup - filter<br>
 debug - var
-
 ## Trivia
 {{ VARIABLE }} to refer a variable<br>
 register is used to store the result of a task<br>
@@ -33,13 +32,24 @@ runlist / cookbook - List of recipes, fundamental unit of distribution<br>
 &emsp;recipes - directory contains all recipes<br>
 Template - embedded ruby to generate static content from a template file, better than file resource
 ## Files / Directories
-cookbooks
-cookbooks/templates
-recipes/default.rb
+cookbooks<br>
+&emsp;COOKBOOK<br>
+&emsp;&emsp;files<br>
+&emsp;&emsp;&emsp;default<br>
+&emsp;templates<br>
+recipes<br>
+&emsp;default.rb
 ## Resource - Action
 package - install (default)<br>
 file - create (default)
-template - 
+template - dynamic content<br>
+cookbook_file - static content<br>
+remote_file<br>
+bash - code<br>
+execute - command (platform independent)<br>
+directory - recursive<br>
+user<br>
+group - members, append
 ## Syntax
 package ‘PACKAGE’ - to install the package<br>
 include_recipe 'COOKBOOK::RECIPE' - to refer another recipe<br>
@@ -47,11 +57,16 @@ node['ATTRIBUTE'] - to refer to a node attribute<
 
 resource_type ‘resource_name’ do<br>
 property value<br>
-end
+end<br>
 
 variables(<br>
 	:VARIABLE_NAME => ‘VALUE’<br>
-)
+)<br>
+
+not_if, only_if - guard properties, to apply recipe on condition<br>
+
+notifies :ACTION, ‘resource_type[NAME]’, :TIMER<br>
+subscribes :ACTION, ‘resource_type[NAME]’, :TIMER
 ## Trivia
 chef0 - lightweight chef server running in memory<br>
 Ohai - System discovery tool - Collects information about managed nodes<br>
@@ -65,10 +80,14 @@ Rspec is the unit testing framework<br>
 Test Kitchen is the integration testing framework<br>
 Items in the runlist are not separated by spaces<br>
 erb - embedded ruby - allows to build the code in native file format, tags start with <% and end with %>, statements are executed and not printed, to print use <%=, use @VARIABLE to refer to value<br>
-|Property|Ansible|Chef|
-|:---|:---|:---|
-|Language|Python|Ruby|
+TIMER<br>
+&emsp;:delayed - executes notification after executing actions in current resource<br>
+&emsp;:before - executes notification before executing actions in the current resource<br>
+&emsp;:immediately - executes notification immediately
 # Trivia
 Configuration management - process of maintaining consistency over a product’s lifetime<br>
 Orchestration - Automation of configuration management<br>
-Idempotency - we don’t have to re-apply the changes if it’s already applied
+Idempotency - we don’t have to re-apply the changes if it’s already applied<br>
+|Property|Ansible|Chef|
+|:---|:---|:---|
+|Language|Python|Ruby|
