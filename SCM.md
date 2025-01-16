@@ -33,11 +33,14 @@ runlist / cookbook - List of recipes, fundamental unit of distribution<br>
 &emsp;recipes - directory contains all recipes
 ## Files / Directories
 cookbooks
+recipes/default.rb
 ## Resource - Action
 package - install (default)<br>
 file - create (default)
 ## Syntax
-package ‘PACKAGE’ - to install the package
+package ‘PACKAGE’ - to install the package<br>
+include_recipe 'COOKBOOK::RECIPE' - to refer another recipe<br>
+node['ATTRIBUTE'] - to refer to a node attribute<br>
 
 resource_type ‘resource_name’ do<br>
 property value<br>
@@ -45,11 +48,15 @@ end
 ## Trivia
 chef0 - lightweight chef server running in memory<br>
 Ohai - System discovery tool - Collects information about managed nodes<br>
+&emsp;Information collected by ohai is put into a node object<br>
+&emsp;Values within node objects are called node/system attributes<br>
+&emsp;Node objects are rebuilt for every chef-client run<br>
 Embedded ruby - to create templates<br>
 Action on resources will be taken only if the resources are out of policy<br>
 cookbooks contain recipes and static configuration files<br>
 Rspec is the unit testing framework<br>
 Test Kitchen is the integration testing framework<br>
+Items in the runlist are not separated by spaces<br>
 |Property|Ansible|Chef|
 |:---|:---|:---|
 |Language|Python|Ruby|
