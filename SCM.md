@@ -37,9 +37,17 @@ cookbooks<br>
 &emsp;COOKBOOK<br>
 &emsp;&emsp;files<br>
 &emsp;&emsp;&emsp;default<br>
+&emsp;&emsp;test/integration/default/default_test.rb - test cases<br>
+&emsp;&emsp;spec/unit/recipes/default_spec.rb - test cases<br>
+&emsp;&emsp;.kitchen.yml - Test Kitchen configuration file<br>
 &emsp;templates<br>
 recipes<br>
-&emsp;default.rb
+&emsp;default.rb<br>
+chef-repo<br>
+&emsp;cookbooks<br>
+&emsp;roles<br>
+&emsp;README.md<br>
+&emsp;.chef/knife.rb - to communicate with chef server
 ## Resource - Action
 package - install (default)<br>
 file - create (default)
@@ -89,7 +97,12 @@ TIMER<br>
 &emsp;:immediately - executes notification immediately
 
 Rubocop - linting tool that scans ruby code for best practices suggested by the ruby community<br>
-Foodcritic - linting tool specific to chef
+Foodcritic - linting tool specific to chef<br>
+ChefSpec - written in RSpec<br>
+Test Kitchen - written in Inspec<br>
+
+Downloading starter kit for an organization resets user key<br>
+Unzipping chef-starter.zip extracts chef-repo directory
 # Trivia
 Configuration management - process of maintaining consistency over a product’s lifetime<br>
 Orchestration - Automation of configuration management<br>
