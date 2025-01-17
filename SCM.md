@@ -18,11 +18,12 @@ If an .yaml file couldn’t be processed, it generates a .retry file
 # Chef
 ## Components
 Server - central repository of information, distributes components to managed nodes / client / machine<br>
-ChefDK - upload code to the server<br>
+ChefDK - upload code to the server, ruby is embedded<br>
 chef-client - executes instruction in recipes, runs on each node and communicate with the server<br>
 Resources - fundamental building blocks / system components / unit of configuration, statement of configuration policy, describes the element of infrastructure and the steps needed to bring that item to the desired state<br>
 Recipe - ordered collection of resources<br>
 runlist / cookbook - List of recipes, fundamental unit of distribution<br>
+Berkshelf - Dependency manager utility for cookbooks<br>
 &emsp;Berksfile - manage dependencies<br>
 &emsp;chefignore - contains files that should be ignored while uploading cookbooks to the chef server<br>
 &emsp;spec - directory used for unit testing<br>
@@ -49,7 +50,9 @@ bash - code<br>
 execute - command (platform independent)<br>
 directory - recursive<br>
 user<br>
-group - members, append
+group - members, append<br>
+log - message, level<br>
+chef_handler
 ## Syntax
 package ‘PACKAGE’ - to install the package<br>
 include_recipe 'COOKBOOK::RECIPE' - to refer another recipe<br>
@@ -84,10 +87,14 @@ TIMER<br>
 &emsp;:delayed - executes notification after executing actions in current resource<br>
 &emsp;:before - executes notification before executing actions in the current resource<br>
 &emsp;:immediately - executes notification immediately
+
+Rubocop - linting tool that scans ruby code for best practices suggested by the ruby community<br>
+Foodcritic - linting tool specific to chef
 # Trivia
 Configuration management - process of maintaining consistency over a product’s lifetime<br>
 Orchestration - Automation of configuration management<br>
 Idempotency - we don’t have to re-apply the changes if it’s already applied<br>
+Specify multiple actions for a resource in an array. Else, chef-client will display information only about the last action<br>
 |Property|Ansible|Chef|
 |:---|:---|:---|
 |Language|Python|Ruby|
