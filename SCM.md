@@ -21,7 +21,7 @@ Server - central repository of information, distributes components to managed no
 Client - hosts that can communicate with the server<br>
 Nodes - hosts that are managed by server<br>
 ChefDK - upload code to the server, ruby is embedded<br>
-chef-client - executes instruction in recipes, runs on each node and communicate with the server<br>
+chef-client - executes instruction in recipes, runs on each node and communicate with the server for every 30 minutes<br>
 Resources - fundamental building blocks / system components / unit of configuration, statement of configuration policy, describes the element of infrastructure and the steps needed to bring that item to the desired state<br>
 Recipe - ordered collection of resources<br>
 runlist / cookbook - List of recipes, fundamental unit of distribution<br>
@@ -33,7 +33,8 @@ Berkshelf - Dependency manager utility for cookbooks<br>
 &emsp;metadata.rb - contains version, maintainer<br>
 &emsp;README.md<br>
 &emsp;recipes - directory contains all recipes<br>
-Template - embedded ruby to generate static content from a template file, better than file resource
+Template - embedded ruby to generate static content from a template file, better than file resource<br>
+Roles - custom runlist
 ## Files / Directories
 cookbooks<br>
 &emsp;COOKBOOK<br>
@@ -49,7 +50,8 @@ chef-repo<br>
 &emsp;cookbooks<br>
 &emsp;roles<br>
 &emsp;README.md<br>
-&emsp;.chef/knife.rb - to communicate with chef server
+&emsp;.chef/knife.rb - to communicate with chef server<br>
+/etc/chef/client.rb - config file for chef-client
 ## Resource - Action
 package - install (default)<br>
 file - create (default)
@@ -84,7 +86,12 @@ subscribes :ACTION, ‘resource_type[NAME]’, :TIMER<br>
 
 depends ‘COOKBOOK’, ‘= VERSION’ - to install the exact version<br>
 depends ‘COOKBOOK’, ‘-> VERSION’ - to install any version above<br>
-depends ‘COOKBOOK’ - to install the latest version
+depends ‘COOKBOOK’ - to install the latest version<br>
+
+default_attributes ‘ATTRIBUTE’ => {<br>
+‘attribute1’ => ‘value1’,<br>
+‘attribute2’ => ‘value2’<br>
+}
 ## Trivia
 chef0 - lightweight chef server running in memory<br>
 Ohai - System discovery tool - Collects information about managed nodes<br>
@@ -101,7 +108,8 @@ erb - embedded ruby - allows to build the code in native file format, tags start
 TIMER<br>
 &emsp;:delayed - executes notification after executing actions in current resource<br>
 &emsp;:before - executes notification before executing actions in the current resource<br>
-&emsp;:immediately - executes notification immediately
+&emsp;:immediately - executes notification immediately<br>
+Berkshelf - tool for managing dependencies<br>
 
 Rubocop - linting tool that scans ruby code for best practices suggested by the ruby community<br>
 Foodcritic - linting tool specific to chef<br>
@@ -112,6 +120,9 @@ Downloading starter kit for an organization resets user key<br>
 Unzipping chef-starter.zip extracts chef-repo directory<br>
 Bootstrapping - installs chef-client, runs ohai, converges the node and saves node object to chef server<br>
 After defining the node attribute that overrides the recipe's default attribute, include the recipe<br>
+depends directive should be added in wrapper cookbook's metadata.rb<br>
+If the cookbook is frozen during upload, change the version in the metadata.rb file before running berks upload<br>
+Node attribute can be set in attributes/default.rb, cookbook's default recipe, role
 # Trivia
 Configuration management - process of maintaining consistency over a product’s lifetime<br>
 Orchestration - Automation of configuration management<br>
