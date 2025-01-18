@@ -18,6 +18,8 @@ If an .yaml file couldn’t be processed, it generates a .retry file
 # Chef
 ## Components
 Server - central repository of information, distributes components to managed nodes / client / machine<br>
+Client - hosts that can communicate with the server<br>
+Nodes - hosts that are managed by server<br>
 ChefDK - upload code to the server, ruby is embedded<br>
 chef-client - executes instruction in recipes, runs on each node and communicate with the server<br>
 Resources - fundamental building blocks / system components / unit of configuration, statement of configuration policy, describes the element of infrastructure and the steps needed to bring that item to the desired state<br>
@@ -64,7 +66,8 @@ chef_handler
 ## Syntax
 package ‘PACKAGE’ - to install the package<br>
 include_recipe 'COOKBOOK::RECIPE' - to refer another recipe<br>
-node['ATTRIBUTE'] - to refer to a node attribute<
+node['ATTRIBUTE'] - to refer to a node attribute<br>
+node.default[‘COOKBOOK’][‘RECIPE’] - to override<br>
 
 resource_type ‘resource_name’ do<br>
 property value<br>
@@ -77,7 +80,11 @@ variables(<br>
 not_if, only_if - guard properties, to apply recipe on condition<br>
 
 notifies :ACTION, ‘resource_type[NAME]’, :TIMER<br>
-subscribes :ACTION, ‘resource_type[NAME]’, :TIMER
+subscribes :ACTION, ‘resource_type[NAME]’, :TIMER<br>
+
+depends ‘COOKBOOK’, ‘= VERSION’ - to install the exact version<br>
+depends ‘COOKBOOK’, ‘-> VERSION’ - to install any version above<br>
+depends ‘COOKBOOK’ - to install the latest version
 ## Trivia
 chef0 - lightweight chef server running in memory<br>
 Ohai - System discovery tool - Collects information about managed nodes<br>
@@ -102,7 +109,9 @@ ChefSpec - written in RSpec<br>
 Test Kitchen - written in Inspec<br>
 
 Downloading starter kit for an organization resets user key<br>
-Unzipping chef-starter.zip extracts chef-repo directory
+Unzipping chef-starter.zip extracts chef-repo directory<br>
+Bootstrapping - installs chef-client, runs ohai, converges the node and saves node object to chef server<br>
+After defining the node attribute that overrides the recipe's default attribute, include the recipe<br>
 # Trivia
 Configuration management - process of maintaining consistency over a product’s lifetime<br>
 Orchestration - Automation of configuration management<br>
