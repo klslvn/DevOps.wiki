@@ -17,11 +17,11 @@ notify calls the handler<br>
 If an .yaml file couldn’t be processed, it generates a .retry file
 # Chef
 ## Components
-Server - central repository of information, distributes components to managed nodes / client / machine<br>
+Server - central repository of information, distributes components to managed nodes / client / machine, search node objects associated with the infrastructure, maintains a searchable index of all nodes<br>
 Client - hosts that can communicate with the server<br>
 Nodes - hosts that are managed by server<br>
 ChefDK - upload code to the server, ruby is embedded<br>
-chef-client - executes instruction in recipes, runs on each node and communicate with the server for every 30 minutes<br>
+chef-client - executes instruction in recipes, runs on each node, stores node objects in the server, and communicate with the server every 30 minutes<br>
 Resources - fundamental building blocks / system components / unit of configuration, statement of configuration policy, describes the element of infrastructure and the steps needed to bring that item to the desired state<br>
 Recipe - ordered collection of resources<br>
 runlist / cookbook - List of recipes, fundamental unit of distribution<br>
@@ -44,6 +44,8 @@ cookbooks<br>
 &emsp;&emsp;spec/unit/recipes/default_spec.rb - test cases<br>
 &emsp;&emsp;.kitchen.yml - Test Kitchen configuration file<br>
 &emsp;templates<br>
+environments<br>
+&emsp;ENVIRONMENT.rb - contains cookbook for an environment<br>
 recipes<br>
 &emsp;default.rb<br>
 chef-repo<br>
@@ -91,7 +93,9 @@ depends ‘COOKBOOK’ - to install the latest version<br>
 default_attributes ‘ATTRIBUTE’ => {<br>
 ‘attribute1’ => ‘value1’,<br>
 ‘attribute2’ => ‘value2’<br>
-}
+}<br>
+
+VARIABLE = search(‘INDEX’,‘KEY: VALUE’) - to store the queried output into a variable
 ## Trivia
 chef0 - lightweight chef server running in memory<br>
 Ohai - System discovery tool - Collects information about managed nodes<br>
@@ -109,7 +113,12 @@ TIMER<br>
 &emsp;:delayed - executes notification after executing actions in current resource<br>
 &emsp;:before - executes notification before executing actions in the current resource<br>
 &emsp;:immediately - executes notification immediately<br>
-Berkshelf - tool for managing dependencies<br>
+Index<br>
+&emsp;Node index - indexes all the node objects of the infrastructure<br>
+&emsp;Role index - keeps track of all nodes that have the same role<br>
+&emsp;Environment index - logical separation of nodes that describes the life cycle of an application, _default, restricts the version of resource<br>
+&emsp;Client index - list of machines that are authenticated to talk to the chef server<br>
+&emsp;Data bags - custom sets of data kept only within the chef server<br>
 
 Rubocop - linting tool that scans ruby code for best practices suggested by the ruby community<br>
 Foodcritic - linting tool specific to chef<br>
@@ -122,7 +131,8 @@ Bootstrapping - installs chef-client, runs ohai, converges the node and saves no
 After defining the node attribute that overrides the recipe's default attribute, include the recipe<br>
 depends directive should be added in wrapper cookbook's metadata.rb<br>
 If the cookbook is frozen during upload, change the version in the metadata.rb file before running berks upload<br>
-Node attribute can be set in attributes/default.rb, cookbook's default recipe, role
+Node attribute can be set in attributes/default.rb, cookbook's default recipe, role<br>
+Node objects can be accessed by all the recipe<br>
 # Trivia
 Configuration management - process of maintaining consistency over a product’s lifetime<br>
 Orchestration - Automation of configuration management<br>
