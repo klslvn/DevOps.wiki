@@ -51,9 +51,11 @@ recipes<br>
 chef-repo<br>
 &emsp;cookbooks<br>
 &emsp;roles<br>
+&emsp;data_bags<br>
 &emsp;README.md<br>
 &emsp;.chef/knife.rb - to communicate with chef server<br>
-/etc/chef/client.rb - config file for chef-client
+/etc/chef/client.rb - config file for chef-client<br>
+/etc/chef/client.pem - to do encryption at node level
 ## Resource - Action
 package - install (default)<br>
 file - create (default)
@@ -95,7 +97,8 @@ default_attributes ‘ATTRIBUTE’ => {<br>
 ‘attribute2’ => ‘value2’<br>
 }<br>
 
-VARIABLE = search(‘INDEX’,‘KEY: VALUE’) - to store the queried output into a variable
+VARIABLE = search(‘INDEX’,‘KEY: VALUE’) - to store the queried output into a variable<br>
+chef_environment:#{node.chef_environment} - to filter the nodes
 ## Trivia
 chef0 - lightweight chef server running in memory<br>
 Ohai - System discovery tool - Collects information about managed nodes<br>
@@ -118,7 +121,7 @@ Index<br>
 &emsp;Role index - keeps track of all nodes that have the same role<br>
 &emsp;Environment index - logical separation of nodes that describes the life cycle of an application, _default, restricts the version of resource<br>
 &emsp;Client index - list of machines that are authenticated to talk to the chef server<br>
-&emsp;Data bags - custom sets of data kept only within the chef server<br>
+&emsp;Data bags - custom sets of data kept only within the chef server, shared between nodes<br>
 
 Rubocop - linting tool that scans ruby code for best practices suggested by the ruby community<br>
 Foodcritic - linting tool specific to chef<br>
