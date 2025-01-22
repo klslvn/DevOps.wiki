@@ -16,7 +16,7 @@ Deploy - to deploy in tomcat / jboss<br>
 Parameterized Trigger - to send parameters to downstream<br>
 Role Strategy - to manage roles
 ## Navigation
-Manage Jenkins --> Configure System to configure jenkins home directory, root directory, build directory, system message, number of parallel jobs, quiet period, retry count, project naming, environment variables<br>
+Manage Jenkins --> Configure System to configure jenkins home directory, root directory, build directory, system message, number of parallel jobs, quiet period, retry count, project naming, environment variables, target hosts<br>
 Manage Jenkins --> Configure Global Security to configure system message format, RBAC<br>
 Manage Jenkins --> Manage Users<br>
 Manage Jenkins --> Manage Plugins<br>
