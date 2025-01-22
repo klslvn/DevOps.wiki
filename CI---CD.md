@@ -8,8 +8,10 @@
 JENKINS_HOME
 ## File
 .jenkins is the default home directory<br>
-.jenkins/secrets/initialAdminPassword stores the admin password
+/var/jenkins_home is home directory in container<br>
+JENKINS_HOME/secrets/initialAdminPassword stores the admin password
 ## Plugin
+Provide additional functionality
 Deploy - to deploy in tomcat / jboss<br>
 Parameterized Trigger - to send parameters to downstream<br>
 Role Strategy - to manage roles
@@ -24,4 +26,5 @@ Manage Jenkins --> Manage Nodes to set labels
 Quiet period - wait time before triggering a build<br>
 Status - Grey (Not run), Red (Failed), Blue (Success)<br>
 Weather depends on the last 5 run<br>
-Release is a deployment in a production environment
+Release is a deployment in a production environment<br>
+Enabling "This project is parameterized" allow us to enter value for variable, during build.
