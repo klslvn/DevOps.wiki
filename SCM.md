@@ -14,10 +14,13 @@ apt / yum - name, state (present, latest, absent)<br>
 user - name, state (absent)<br>
 service - name, state (restarted)<br>
 setup - filter<br>
-debug - var, msg
+debug - var, msg<br>
+ping<br>
+template - src, dest
 ## Syntax
 [GROUP] to define a group of server that share the same attributes<br>
 [all:vars] to define environment variables
+ansible HOST -m MODULE
 ## Trivia
 {{ VARIABLE }} to refer a variable<br>
 register is used to store the result of a task<br>
