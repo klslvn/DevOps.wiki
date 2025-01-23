@@ -11,7 +11,8 @@ JENKINS_HOME
 /var/jenkins_home is home directory in container<br>
 JENKINS_HOME/secrets/initialAdminPassword stores the admin password
 ## Plugin
-Provide additional functionality
+Provide additional functionality<br>
+Ansicolor - to print colored output<br>
 Deploy - to deploy in tomcat / jboss<br>
 Parameterized Trigger - to send parameters to downstream<br>
 Role Strategy - to manage roles
