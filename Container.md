@@ -1,4 +1,6 @@
 # Docker
+## Components
+Volume - to persist data after container is destroyed
 ## Default
 30s - interval and timeout<br>
 3 - retry<br>
@@ -89,7 +91,7 @@ Log - append only, time based record of data<br>
 Custom networks cannot be created if we’re running Docker in rootless mode<br>
 supervisord - runs in PID 1, supports multiple apps in a single container<br>
 Used dockershim prior to 1.24. Using containerd (CRI) since 1.24<br>
-Interface number in container is +1 of interface number in bridge network.
+Interface number in container is +1 of interface number in bridge network
 # Kubernetes
 ## API
 /version - to get the version of the cluster<br>
