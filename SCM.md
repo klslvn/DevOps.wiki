@@ -1,14 +1,23 @@
 # Ansible
 ## Components
 Ansible tower provides Reporting, web console for management<br>
-Playbook - text file containing YAML formatted commands
+Playbook - text file containing YAML formatted commands<br>
+Inventory - contains information about target host
+## Environment Variable
+ansible_host<br>
+ansible_connection<br>
+ansible_user<br>
+ansible_private_key_file
 ## Module and arguments
 copy - src, dest<br>
 apt / yum - name, state (present, latest, absent)<br>
 user - name, state (absent)<br>
 service - name, state (restarted)<br>
 setup - filter<br>
-debug - var
+debug - var, msg
+## Syntax
+[GROUP] to define a group of server that share the same attributes<br>
+[all:vars] to define environment variables
 ## Trivia
 {{ VARIABLE }} to refer a variable<br>
 register is used to store the result of a task<br>
