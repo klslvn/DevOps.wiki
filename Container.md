@@ -114,9 +114,9 @@ Controller Manager in multi-node can be Active Standby
 kubectl - CLI to configure k8s and manage apps<br>
 Node - server in the k8s cluster<br>
 Cluster - Collection of nodes<br>
-Kubelet - k8s agent running on the node, informs container runtime to create containers, provides node health information to master<br>
+Kubelet - k8s agent running on the node, informs container runtime to create containers, provides node health information to master, interacts with API server to update the state and start workload invoked by the scheduler<br>
 Control plane - manages the cluster, includes API server, controller manager, scheduler, etcd, Core DNS<br>
-Kube-proxy - controls the networking in the node, deployed as a daemon set, configures port forwarding<br>
+Kube-proxy - controls the networking in the node, deployed as a daemon set, configures port forwarding, connects services to pods<br>
 Pod - Basic unit of deployment, layer of abstraction, controlling object for containers<br>
 kube-apiserver - primary management component<br>
 Controller - creates / manages objects, brings the system to the desired state<br>
@@ -153,9 +153,11 @@ local - volume driver plugin<br>
 --leader-elect-retry-period - 2 seconds<br>
 30000-32767 is the port range for NodePort service
 ## Environment Variable
-ETCDCTL_API
+ETCDCTL_API<br>
+KUBERNETES_PROVIDER
 ## Files
 HOME/.kube/config - default kubernetes config, has clusters, users, context<br>
+KUBERNETES_DIRECTORY/client/bin/kubectl<br>
 KUBERNETES_DIRECTORY/manifests/kube-apiserver.yaml - API server config<br>
 KUBERNETES_DIRECTORY/manifests/kube-controller-manager.yaml - controller manager config<br>
 KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
@@ -184,6 +186,9 @@ KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 |CertificateSigningRequest|Request, Usages|
 |RoleBinding|subjects, roleRef|
 |Role|rules|
+|livenessProbe|httpGet, exec, tcpSocket|
+## Syntax
+LABEL in (VALUE_1, VALUE_2)
 ## Tools
 Flannel - doesn't support network policies
 ## Trivia
@@ -193,9 +198,9 @@ Service types - ClusterIP (default), NodePort (listens on a port in node and for
 ExternalName - adds CNAME record to CoreDNS<br>
 DNS works only for services in the same namespace<br>
 Annotations - large, complex data<br>
-Selectors - link resource dependencies, has matchLabels attribute, cannot be passed as an option<br>
+Selectors - link resource dependencies, has matchLabels attribute, cannot be passed as an option, passed as spec<br>
 Volumes tied to pod. Persistent volume tied to the cluster<br>
-apiVersion, kind, metadata and spec are available in Kubernetes configuration file<br>
+apiVersion, kind, metadata and spec are available in Kubernetes configuration / resource definition file<br>
 ConfigMap contains data instead of spec<br>
 Deployment Strategy - RollingUpdate (default), Recreate<br>
 kube-system namespace is used by default kubernetes pods<br>
@@ -225,6 +230,10 @@ Fault tolerance = number of nodes - Quorum<br>
 After initializing the cluster, the pod network should be created before a worker node can join the cluster<br>
 Cgroup drivers - cgroupfs (default), systemd<br>
 KEP states - Provisional, Implementable, Implemented, Deferred, Rejected, Withdrawn, Replaced<br>
+kubernetes service is the core API server for the cluster<br>
+pause container setup and hold the networking namespace and resource limit for each pod<br>
+Members of the service are determined by selectors and labels<br>
+Name, labels, annotations for metadata<br>
 
 Controller Manager and kube-scheduler can be 1 version lower than kube-apiserver<br>
 Kubelet and kube-proxy can be 2 versions lower than kube-apiserver<br>
@@ -245,6 +254,9 @@ Named volumes refer to /var/lib/docker/volumes/VOLUME<br>
 
 Container runtime must create a network namespace, identify the network it should attach to, invoke network plugin when container is added / deleted, provide JSON format of the network configuration<br>
 Network plugin must support ADD/DEL, must support argument container name and namespace, must manage IP assignment to pod, generate output in specific format<br>
+
+livenessProbe restarts a container on a health check fail<br>
+readinessProbe removes a container on a health check fail<br>
 
 |Property|Docker|Kubernetes|
 |:---|:---|:---|
