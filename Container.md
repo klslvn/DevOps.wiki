@@ -135,7 +135,8 @@ Service accounts - used by external parties to interact with Kube API<br>
 Storage classes - dynamic provisioning<br>
 Ingress - Layer 7 Load balancer<br>
 Ingress Controller - Solution to configure Ingress, not installed by default, needs deployment, service, config map, service account<br>
-Quorum - N/2 + 1 - Minimum number of nodes that must be available for the cluster to function properly or to make a successful write
+Quorum - N/2 + 1 - Minimum number of nodes that must be available for the cluster to function properly or to make a successful write<br>
+endpoint - keeps track of pool of pod IP
 ## Default
 Node controller - monitors node status every 5 seconds, waits 40 seconds before marking the node as unreachable, waits 5 minutes before evicting a node<br>
 RESOURCE.NAMESPACE.TYPE.DOMAIN is the FQDN for a resource. For pod, replace . with -<br>
@@ -154,7 +155,8 @@ local - volume driver plugin<br>
 30000-32767 is the port range for NodePort service
 ## Environment Variable
 ETCDCTL_API<br>
-KUBERNETES_PROVIDER
+KUBERNETES_PROVIDER<br>
+NUM_MINIONS - 4
 ## Files
 HOME/.kube/config - default kubernetes config, has clusters, users, context<br>
 KUBERNETES_DIRECTORY/client/bin/kubectl<br>
@@ -187,6 +189,7 @@ KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 |RoleBinding|subjects, roleRef|
 |Role|rules|
 |livenessProbe|httpGet, exec, tcpSocket|
+|HorizontalPodAutoscaler|minReplicas, maxReplicas, scaleTargetRef|
 ## Syntax
 LABEL in (VALUE_1, VALUE_2)
 ## Tools
@@ -195,7 +198,7 @@ Flannel - doesn't support network policies
 Orchestration - process of automatically deploying and managing containers<br>
 Deployment creates a Replica set<br>
 Service types - ClusterIP (default), NodePort (listens on a port in node and forward it to pod), LoadBalancer, ExternalName<br>
-ExternalName - adds CNAME record to CoreDNS<br>
+ExternalName - adds CNAME record to CoreDNS, map CNAME to a service<br>
 DNS works only for services in the same namespace<br>
 Annotations - large, complex data<br>
 Selectors - link resource dependencies, has matchLabels attribute, cannot be passed as an option, passed as spec<br>
@@ -234,6 +237,12 @@ kubernetes service is the core API server for the cluster<br>
 pause container setup and hold the networking namespace and resource limit for each pod<br>
 Members of the service are determined by selectors and labels<br>
 Name, labels, annotations for metadata<br>
+overlay driver uses a distributed key value store to synchronize the network creation across multiple hosts<br>
+targetPort specifies the port of a pod / container<br>
+Rolling update of replication controller deletes the old replication controller and renames the new replication controller to the old name. It doesn't rename the pod<br>
+
+Quota set at the namespace<br>
+Limits set at pod / container<br>
 
 Controller Manager and kube-scheduler can be 1 version lower than kube-apiserver<br>
 Kubelet and kube-proxy can be 2 versions lower than kube-apiserver<br>
