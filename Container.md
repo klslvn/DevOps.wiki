@@ -106,7 +106,9 @@ PersistentVolume - accessModes, capacity<br>
 PersistentVolumeClaim - accessModes, resources<br>
 storageClass - provisioner<br>
 Ingress - backend - serviceName, servicePort<br>
-Ingress - rules - paths, host
+Ingress - rules - paths, host<br>
+gcePersistentDisk - pdName, fsType, readOnly<br>
+awsElasticBlockStore - volumeID, fsType
 ## Cluster
 API server in multi-node can be Active Active<br>
 Controller Manager in multi-node can be Active Standby
@@ -127,7 +129,7 @@ Namespace - virtual cluster, doesn't need spec<br>
 CoreDNS - Internal DNS since 1.11<br>
 Context - refer cluster, authentication and namespace<br>
 Service mesh - proxy for the entire cluster<br>
-Daemon set - ensure one pod is running in all the nodes<br>
+Daemon set - ensure one pod is running in all the nodes, runs in every node of the cluster<br>
 Static pod - Pod created by kubelet without instructions from kube-apiserver, has -NODE as suffix in the name, owned by node, cannot be edited by kube-api<br>
 Persistent volume - cluster scoped, created by admin<br>
 Persistent volume claim - namespace scoped, created by user<br>
@@ -136,7 +138,9 @@ Storage classes - dynamic provisioning<br>
 Ingress - Layer 7 Load balancer<br>
 Ingress Controller - Solution to configure Ingress, not installed by default, needs deployment, service, config map, service account<br>
 Quorum - N/2 + 1 - Minimum number of nodes that must be available for the cluster to function properly or to make a successful write<br>
-endpoint - keeps track of pool of pod IP
+endpoint - keeps track of pool of pod IP<br>
+jobs - short running tasks<br>
+Stateful sets are named SET-N, started from 0 to N, terminated from N to 0
 ## Default
 Node controller - monitors node status every 5 seconds, waits 40 seconds before marking the node as unreachable, waits 5 minutes before evicting a node<br>
 RESOURCE.NAMESPACE.TYPE.DOMAIN is the FQDN for a resource. For pod, replace . with -<br>
@@ -152,11 +156,14 @@ local - volume driver plugin<br>
 --leader-elect-lease-duration - 15 seconds<br>
 --leader-elect-renew-duration - 10 seconds<br>
 --leader-elect-retry-period - 2 seconds<br>
-30000-32767 is the port range for NodePort service
+30000-32767 is the port range for NodePort service<br>
+Number of nodes in the GKE cluster is 3<br>
+Number of nodes in the AWS cluster is 4<br>
 ## Environment Variable
 ETCDCTL_API<br>
 KUBERNETES_PROVIDER<br>
-NUM_MINIONS - 4
+NUM_MINIONS - 4<br>
+KUBE_AUTOSCALER_MIN_NODES, KUBE_AUTOSCALER_MAX_NODES, KUBE_ENABLE_CLUSTER_AUTOSCALER
 ## Files
 HOME/.kube/config - default kubernetes config, has clusters, users, context<br>
 KUBERNETES_DIRECTORY/client/bin/kubectl<br>
@@ -167,7 +174,8 @@ KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 /etc/cni/net.d/PRIORITY-PLUGIN.conf - plugin configuration<br>
 /etc/containerd/config.toml - plugins<br>
 /var/lib/kubelet/config.yaml - staticPodPath<br>
-/etc/kubernetes/kubelet.conf - used by kubelet to connect to the kube-apiserver
+/etc/kubernetes/kubelet.conf - used by kubelet to connect to the kube-apiserver<br>
+/var/lib/kubelet/plugins/kubernetes.io/DISK/mounts/VOLUME
 ## Releases
 1.11 / 1.12 - coredns<br>
 1.14 - kustomize<br>
@@ -190,6 +198,8 @@ KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 |Role|rules|
 |livenessProbe|httpGet, exec, tcpSocket|
 |HorizontalPodAutoscaler|minReplicas, maxReplicas, scaleTargetRef|
+|CronJob|schedule, jobTemplate|
+|StorageClass|provisioner, parameters|
 ## Syntax
 LABEL in (VALUE_1, VALUE_2)
 ## Tools
@@ -240,6 +250,9 @@ Name, labels, annotations for metadata<br>
 overlay driver uses a distributed key value store to synchronize the network creation across multiple hosts<br>
 targetPort specifies the port of a pod / container<br>
 Rolling update of replication controller deletes the old replication controller and renames the new replication controller to the old name. It doesn't rename the pod<br>
+RollingUpdate provisions new pod before deleting old. Recreate deletes old pods before creating the new<br>
+emptyDir volume uses the storage volume of the host or RAM<br>
+Access storage class through annotations in volumeClaimTemplates<br>
 
 Quota set at the namespace<br>
 Limits set at pod / container<br>
