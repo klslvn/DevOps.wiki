@@ -140,7 +140,8 @@ Ingress Controller - Solution to configure Ingress, not installed by default, ne
 Quorum - N/2 + 1 - Minimum number of nodes that must be available for the cluster to function properly or to make a successful write<br>
 endpoint - keeps track of pool of pod IP<br>
 jobs - short running tasks<br>
-Stateful sets are named SET-N, started from 0 to N, terminated from N to 0
+Stateful sets are named SET-N, started from 0 to N, terminated from N to 0<br>
+ConfigMaps - constructs that store key value pairs, can be accessed via environment variables or mount volumes
 ## Default
 Node controller - monitors node status every 5 seconds, waits 40 seconds before marking the node as unreachable, waits 5 minutes before evicting a node<br>
 RESOURCE.NAMESPACE.TYPE.DOMAIN is the FQDN for a resource. For pod, replace . with -<br>
@@ -164,6 +165,7 @@ ETCDCTL_API<br>
 KUBERNETES_PROVIDER<br>
 NUM_MINIONS - 4<br>
 KUBE_AUTOSCALER_MIN_NODES, KUBE_AUTOSCALER_MAX_NODES, KUBE_ENABLE_CLUSTER_AUTOSCALER<br>
+OVERRIDE_CONTEXT
 ## Files
 HOME/.kube/config - default kubernetes config, has clusters, users, context<br>
 KUBERNETES_DIRECTORY/client/bin/kubectl<br>
@@ -201,6 +203,7 @@ KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 |HorizontalPodAutoscaler|minReplicas, maxReplicas, scaleTargetRef|
 |CronJob|schedule, jobTemplate|
 |StorageClass|provisioner, parameters|
+|ConfigMap|data|
 ## Syntax
 LABEL in (VALUE_1, VALUE_2)
 ## Tools
@@ -254,7 +257,11 @@ Rolling update of replication controller deletes the old replication controller 
 RollingUpdate provisions new pod before deleting old. Recreate deletes old pods before creating the new<br>
 emptyDir volume uses the storage volume of the host or RAM<br>
 Access storage class through annotations in volumeClaimTemplates<br>
-cAdvisor reports resource usage
+cAdvisor reports resource usage<br>
+If ConfigMap is mounted as volume, file name is the key and its content is the value
+
+Federation control plane uses federation-system namespace<br>
+Deployments and events are visible in the federation context. Pods are not visible in the federation context<br>
 
 Quota set at the namespace<br>
 Limits set at pod / container<br>
