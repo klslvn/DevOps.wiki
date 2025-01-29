@@ -34,4 +34,5 @@ Status - Grey (Not run), Red (Failed), Blue (Success)<br>
 Weather depends on the last 5 run<br>
 Release is a deployment in a production environment<br>
 Enabling "This project is parameterized" allow us to enter value for variable, during build<br>
-Project roles limit the jobs based on pattern
+Project roles limit the jobs based on pattern<br>
+Labels are used in the build settings to force the build to use a machine
