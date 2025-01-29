@@ -163,10 +163,11 @@ Number of nodes in the AWS cluster is 4<br>
 ETCDCTL_API<br>
 KUBERNETES_PROVIDER<br>
 NUM_MINIONS - 4<br>
-KUBE_AUTOSCALER_MIN_NODES, KUBE_AUTOSCALER_MAX_NODES, KUBE_ENABLE_CLUSTER_AUTOSCALER
+KUBE_AUTOSCALER_MIN_NODES, KUBE_AUTOSCALER_MAX_NODES, KUBE_ENABLE_CLUSTER_AUTOSCALER<br>
 ## Files
 HOME/.kube/config - default kubernetes config, has clusters, users, context<br>
 KUBERNETES_DIRECTORY/client/bin/kubectl<br>
+KUBERNETES_DIRECTORY/client/bin/kubefed<br>
 KUBERNETES_DIRECTORY/manifests/kube-apiserver.yaml - API server config<br>
 KUBERNETES_DIRECTORY/manifests/kube-controller-manager.yaml - controller manager config<br>
 KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
@@ -253,6 +254,7 @@ Rolling update of replication controller deletes the old replication controller 
 RollingUpdate provisions new pod before deleting old. Recreate deletes old pods before creating the new<br>
 emptyDir volume uses the storage volume of the host or RAM<br>
 Access storage class through annotations in volumeClaimTemplates<br>
+cAdvisor reports resource usage
 
 Quota set at the namespace<br>
 Limits set at pod / container<br>
