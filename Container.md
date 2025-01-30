@@ -108,7 +108,8 @@ storageClass - provisioner<br>
 Ingress - backend - serviceName, servicePort<br>
 Ingress - rules - paths, host<br>
 gcePersistentDisk - pdName, fsType, readOnly<br>
-awsElasticBlockStore - volumeID, fsType
+awsElasticBlockStore - volumeID, fsType<br>
+securityContext - runAsNonRoot
 ## Cluster
 API server in multi-node can be Active Active<br>
 Controller Manager in multi-node can be Active Standby
@@ -122,7 +123,7 @@ Kube-proxy - controls the networking in the node, deployed as a daemon set, conf
 Pod - Basic unit of deployment, layer of abstraction, controlling object for containers<br>
 kube-apiserver - primary management component<br>
 Controller - creates / manages objects, brings the system to the desired state<br>
-etcd - distributed, reliable key value store of the cluster that is simple, secure, fast<br>
+etcd - distributed, reliable, consistent key value store of the cluster that is simple, secure, fast, keeps track of current state<br>
 Scheduler - assigns containers to nodes, static pod and daemon sets are ignored<br>
 Service - network endpoint to connect to a pod, enables loose coupling between the applications, port is mandatory<br>
 Namespace - virtual cluster, doesn't need spec<br>
@@ -171,6 +172,7 @@ HOME/.kube/config - default kubernetes config, has clusters, users, context<br>
 KUBERNETES_DIRECTORY/client/bin/kubectl<br>
 KUBERNETES_DIRECTORY/client/bin/kubefed<br>
 KUBERNETES_DIRECTORY/manifests/kube-apiserver.yaml - API server config<br>
+KUBERNETES_DIRECTORY/manifests/kube-apiserver.manifest<br>
 KUBERNETES_DIRECTORY/manifests/kube-controller-manager.yaml - controller manager config<br>
 KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 /opt/cni/bin - Network plugin binaries<br>
@@ -207,7 +209,9 @@ KUBERNETES_DIRECTORY/manifests/kube-scheduler.yaml - scheduler config
 ## Syntax
 LABEL in (VALUE_1, VALUE_2)
 ## Tools
-Flannel - doesn't support network policies
+Flannel - doesn't support network policies<br>
+CoreOS - 2 partitions, reboot promotes the secondary partition<br>
+Tectonic - CoreOS enterprise offering
 ## Trivia
 Orchestration - process of automatically deploying and managing containers<br>
 Deployment creates a Replica set<br>
@@ -258,7 +262,8 @@ RollingUpdate provisions new pod before deleting old. Recreate deletes old pods 
 emptyDir volume uses the storage volume of the host or RAM<br>
 Access storage class through annotations in volumeClaimTemplates<br>
 cAdvisor reports resource usage<br>
-If ConfigMap is mounted as volume, file name is the key and its content is the value
+If ConfigMap is mounted as volume, file name is the key and its content is the value<br>
+Secrets should be base64 encoded<br>
 
 Federation control plane uses federation-system namespace<br>
 Deployments and events are visible in the federation context. Pods are not visible in the federation context<br>
@@ -292,3 +297,4 @@ readinessProbe removes a container on a health check fail<br>
 |Property|Docker|Kubernetes|
 |:---|:---|:---|
 |Port|HOST_PORT:CONTAINER_PORT|CONTAINER_PORT:HOST_PORT|
+|daemon|runs as root|rkt runs as noon root|
