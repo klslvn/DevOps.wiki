@@ -96,8 +96,10 @@ Interface number in container is +1 of interface number in bridge network
 ## API
 /version - to get the version of the cluster<br>
 /api/v1/pods - to list the pods<br>
+/api/v1/proxy/namespaces/kube-system/services/monitoring-grafana<br>
 /metrics, /healths - to monitor<br>
-/logs - to integrate with 3rd party logging
+/logs - to integrate with 3rd party logging<br>
+/ip
 ## Attributes
 env - name, value<br>
 rules - apiGroups, resources, verbs, resourceNames<br>
